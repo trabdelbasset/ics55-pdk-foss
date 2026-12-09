@@ -1,3 +1,9 @@
+set ::env(CELL_LEFS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/lef/ICsprout55_9TSVT_basic.lef"
+set ::env(CELL_GDS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/gds/ICsprout55_9TSVT_basic.gds"
+set ::env(CELL_VERILOG_MODELS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/verilog/ICsprout55_9TSVT_basic.v"
+set ::env(CELL_SPICE_MODELS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/cdl/ICsprout55_9TSVT_basic.cdl"
+set ::env(CELL_CDLS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/cdl/ICsprout55_9TSVT_basic.cdl"
+
 set ::env(CELL_LIBS) [dict create]
 dict set ::env(CELL_LIBS) nom_tt_1p2V_25C "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/liberty/ICsprout55_9TSVT_tt_v1p2_25c_basic_nldm.lib"
 dict set ::env(CELL_LIBS) max_ss_1p08V_125C "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/liberty/ICsprout55_9TSVT_ss_v1p08_125c_basic_nldm.lib"

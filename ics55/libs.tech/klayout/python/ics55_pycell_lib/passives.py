@@ -155,7 +155,7 @@ class MomCap(pya.PCellDeclarationHelper):
                     cell.shapes(lm).insert(pya.Box(u(x0), u(bus_w), u(x0 + w), u(bus_w + l)))
                 else:
                     cell.shapes(lm).insert(pya.Box(u(x0), u(bus_w + gap), u(x0 + w), u(bus_w + l + gap)))
-            cell.shapes(lm_mom).insert(pya.Box(u(0), u(0), u(total_x), u(2.0 * bus_w + l + gap)))
+            cell.shapes(lm_mom).insert(pya.Box(u(0), u(bus_w + 0.05), u(total_x), u(bus_w + l + gap - 0.05)))
             if m < tm:
                 lv = ly.layer(90 + m, 1)
                 vx = 0.08

@@ -5,10 +5,6 @@ if { ![info exist ::env(STD_CELL_LIBRARY)] } {
     set ::env(STD_CELL_LIBRARY) ics55_stdcell
 }
 
-if { ![info exist ::env(PAD_CELL_LIBRARY)] } {
-    set ::env(PAD_CELL_LIBRARY) ics55_io
-}
-
 set ::env(PRIMARY_GDSII_STREAMOUT_TOOL) "klayout"
 
 set ::env(VDD_PIN) "VDD"
@@ -27,12 +23,6 @@ set ::env(TECH_LEFS) [dict create \
     "max_*" "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/parasitics/techLEF/N551P6M_ecos.lef" \
 ]
 
-set ::env(CELL_LEFS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/lef/ICsprout55_9TSVT_basic.lef"
-set ::env(CELL_GDS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/gds/ICsprout55_9TSVT_basic.gds"
-set ::env(CELL_VERILOG_MODELS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/verilog/ICsprout55_9TSVT_basic.v"
-set ::env(CELL_SPICE_MODELS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/cdl/ICsprout55_9TSVT_basic.cdl"
-set ::env(CELL_CDLS) "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/ics55_stdcell_svt/cdl/ICsprout55_9TSVT_basic.cdl"
-
 set ::env(MAGICRC) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/magic/ics55.magicrc"
 set ::env(MAGIC_TECH) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/magic/ics55.tech"
 set ::env(MAGIC_PDK_SETUP) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/magic/ics55.tcl"
@@ -43,6 +33,9 @@ set ::env(KLAYOUT_PROPERTIES) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/te
 set ::env(KLAYOUT_DEF_LAYER_MAP) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/tech/ics55.map"
 set ::env(KLAYOUT_DRC_RUNSET) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/tech/drc/ics55.drc"
 set ::env(KLAYOUT_ANTENNA_RUNSET) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/tech/drc/ics55_ant.drc"
+set ::env(KLAYOUT_DENSITY_RUNSET) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/tech/drc/ics55_density.drc"
+set ::env(KLAYOUT_FILLER_SCRIPT) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/tech/scripts/filler.rb"
+set ::env(KLAYOUT_SEALRING_SCRIPT) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/tech/scripts/sealring.py"
 set ::env(KLAYOUT_LVS_SCRIPT) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/tech/lvs/ics55.lvs"
 
 set ::env(FP_TAPCELL_DIST) 14
