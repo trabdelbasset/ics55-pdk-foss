@@ -1,0 +1,20 @@
+v {xschem version=3.4.5 file_version=1.2}
+G {}
+K {type=netlist_commands
+format=".option scale=0.9
+.lib @pdk_lib @mos_corner
+.lib @pdk_lib @passive_corner"
+template="name=CORNER pdk_lib=$PDK_ROOT/ics55/libs.tech/hspice/ICsprout_55LLULP1225_V1p1_hsp.lib mos_corner=tt_mos passive_corner=tt_passive"
+}
+V {}
+S {}
+E {}
+L 4 -80 -35 120 -35 {}
+L 4 120 -35 120 35 {}
+L 4 120 35 -80 35 {}
+L 4 -80 35 -80 -35 {}
+L 4 -80 -15 120 -15 {}
+T {ICS55 MODEL CORNER} -70 -31 0 0 0.22 0.22 {layer=7}
+T {scale = 0.9} -70 -8 0 0 0.18 0.18 {layer=13}
+T {MOS: @mos_corner} -70 7 0 0 0.18 0.18 {layer=13}
+T {PAS: @passive_corner} -70 21 0 0 0.18 0.18 {layer=13}

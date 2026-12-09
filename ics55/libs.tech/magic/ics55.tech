@@ -1,0 +1,1118 @@
+tech
+ format 35
+ ics55
+end
+
+version
+ version 2.0
+ description "ICsprout 55nm CMOS Open PDK"
+end
+
+planes
+ well
+ active
+ metal1
+ metal2
+ metal3
+ metal4
+ metal5
+ metal6
+ metal7
+ comment
+end
+
+types
+ comment obs,comment
+ well nwell,nw
+ well pwell,pw
+ active ndiff,nd
+ active pdiff,pd
+ active ntap,nt
+ active ptap,pt
+ active poly,p
+ active nfet,nf
+ active pfet,pf
+ active nlvtfet,nlvt
+ active plvtfet,plvt
+ active nhvtfet,nhvt
+ active phvtfet,phvt
+ active n25fet,n25
+ active p25fet,p25
+ active npolyres,npo_r
+ active ppolyres,ppo_r
+ active hrpolyres,hrpo_r
+ active ndiode,ndio
+ active pdiode,pdio
+ active ndc,ndiffc
+ active pdc,pdiffc
+ active ntc,ntapc
+ active ptc,ptapc
+ active pc,polyc
+ metal1 m1,metal1
+ metal1 m2c,via1
+ metal2 m2,metal2
+ metal2 m3c,via2
+ metal3 m3,metal3
+ metal3 m4c,via3
+ metal4 m4,metal4
+ metal4 m5c,via4
+ metal5 m5,metal5
+ metal5 t4v2,via5
+ metal6 t4m2,metal6
+ metal6 rv,rdlvia
+ metal7 rdl,metal7
+end
+
+contact
+ pc poly m1
+ ndc ndiff m1
+ pdc pdiff m1
+ ntc ntap m1
+ ptc ptap m1
+ m2c m1 m2
+ m3c m2 m3
+ m4c m3 m4
+ m5c m4 m5
+ t4v2 m5 t4m2
+ rv t4m2 rdl
+ stackable
+end
+
+styles
+ styletype mos
+ nwell nwell
+ pwell pwell
+ ndiff ndiffusion
+ pdiff pdiffusion
+ ntap ndiff_in_nwell
+ ptap pdiff_in_pwell
+ poly polysilicon
+ nfet ntransistor
+ pfet ptransistor
+ nlvtfet ntransistor
+ plvtfet ptransistor
+ nhvtfet ntransistor
+ phvtfet ptransistor
+ n25fet ntransistor
+ p25fet ptransistor
+ npolyres poly_resist
+ ppolyres poly_resist
+ hrpolyres poly_resist
+ ndiode ndiffusion
+ pdiode pdiffusion
+ ndc ndiff_in_nwell
+ pdc pdiff_in_pwell
+ ntc ndiff_in_nwell
+ ptc pdiff_in_pwell
+ pc poly_contact
+ m1 metal1
+ m2c via1
+ m2 metal2
+ m3c via2
+ m3 metal3
+ m4c via3
+ m4 metal4
+ m5c via4
+ m5 metal5
+ t4v2 via5
+ t4m2 metal6
+ rv via6
+ rdl metal7
+ obs comment
+end
+
+compose
+ compose nfet poly ndiff
+ compose pfet poly pdiff
+end
+
+connect
+ nwell nwell,ntap,ntc
+ pwell pwell,ptap,ptc
+ ndiff ndiff,ndc,ndiode
+ pdiff pdiff,pdc,pdiode
+ ntap ntap,ntc,nwell
+ ptap ptap,ptc,pwell
+ poly poly,pc,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet
+ m1 m1,pc,ndc,pdc,ntc,ptc,m2c
+ m2 m2,m2c,m3c
+ m3 m3,m3c,m4c
+ m4 m4,m4c,m5c
+ m5 m5,m5c,t4v2
+ t4m2 t4m2,t4v2,rv
+ rdl rdl,rv
+end
+
+cifoutput
+style gdsii
+ scalefactor 10 nanometers
+ options calma-permissive-labels
+ gridlimit 1
+ layer NW1 nwell
+  calma 9 1
+ layer ACT ndiff,pdiff,ntap,ptap,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,ndiode,pdiode,ndc,pdc,ntc,ptc
+  calma 2 1
+ layer POLY poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,npolyres,ppolyres,hrpolyres,pc
+  calma 41 1
+ layer POLYres npolyres,ppolyres,hrpolyres
+  calma 41 4
+ layer NP ndiff,ntap,nfet,nlvtfet,nhvtfet,n25fet,npolyres,ndiode,ndc,ntc
+  grow 180
+  calma 52 1
+ layer PP pdiff,ptap,pfet,plvtfet,phvtfet,p25fet,ppolyres,pdiode,pdc,ptc
+  grow 180
+  calma 53 1
+ layer NVT1 nlvtfet
+  grow 200
+  calma 17 1
+ layer PVT1 plvtfet
+  grow 200
+  calma 18 1
+ layer NVT3 nhvtfet
+  grow 200
+  calma 21 1
+ layer PVT3 phvtfet
+  grow 200
+  calma 22 1
+ layer DGOX n25fet,p25fet
+  grow 320
+  calma 27 1
+ layer SAB npolyres,ppolyres,hrpolyres
+  grow 200
+  calma 71 1
+ layer HRP hrpolyres
+  grow 200
+  calma 54 1
+ layer DIODE ndiode,pdiode
+  calma 191 12
+ layer CT pc,ndc,pdc,ntc,ptc
+  calma 72 1
+ layer MET1 m1,pc,ndc,pdc,ntc,ptc,m2c
+  calma 81 1
+ layer VIA1 m2c
+  calma 91 1
+ layer MET2 m2,m2c,m3c
+  calma 82 1
+ layer VIA2 m3c
+  calma 92 1
+ layer MET3 m3,m3c,m4c
+  calma 83 1
+ layer VIA3 m4c
+  calma 93 1
+ layer MET4 m4,m4c,m5c
+  calma 84 1
+ layer VIA4 m5c
+  calma 94 1
+ layer MET5 m5,m5c,t4v2
+  calma 85 1
+ layer T4V2 t4v2
+  calma 113 1
+ layer T4M2 t4m2,t4v2,rv
+  calma 103 1
+ layer RV rv
+  calma 120 1
+ layer RDL rdl,rv
+  calma 123 1
+end
+
+cifinput
+style ics55
+ scalefactor 10 nanometers
+ gridlimit 1
+ layer nwell NW1
+ layer ndiode ACT
+  and NP
+  and-not NW1
+  and DIODE
+  and-not POLY
+ layer pdiode ACT
+  and PP
+  and NW1
+  and DIODE
+  and-not POLY
+ layer ndiff ACT
+  and NP
+  and-not NW1
+  and-not POLY
+  and-not DIODE
+ layer pdiff ACT
+  and PP
+  and NW1
+  and-not POLY
+  and-not DIODE
+ layer ntap ACT
+  and NP
+  and NW1
+ layer ptap ACT
+  and PP
+  and-not NW1
+ layer nlvtfet ACT
+  and NP
+  and-not NW1
+  and POLY
+  and NVT1
+  and-not DGOX
+  and-not TGOX
+ layer plvtfet ACT
+  and PP
+  and NW1
+  and POLY
+  and PVT1
+  and-not DGOX
+  and-not TGOX
+ layer nhvtfet ACT
+  and NP
+  and-not NW1
+  and POLY
+  and NVT3
+  and-not DGOX
+  and-not TGOX
+ layer phvtfet ACT
+  and PP
+  and NW1
+  and POLY
+  and PVT3
+  and-not DGOX
+  and-not TGOX
+ layer n25fet ACT
+  and NP
+  and-not NW1
+  and POLY
+  and DGOX
+  and-not TGOX
+ layer p25fet ACT
+  and PP
+  and NW1
+  and POLY
+  and DGOX
+  and-not TGOX
+ layer nfet ACT
+  and NP
+  and-not NW1
+  and POLY
+  and-not NVT1
+  and-not NVT3
+  and-not DGOX
+  and-not TGOX
+ layer pfet ACT
+  and PP
+  and NW1
+  and POLY
+  and-not PVT1
+  and-not PVT3
+  and-not DGOX
+  and-not TGOX
+ layer hrpolyres POLY
+  and HRP
+  and SAB
+  and-not ACT
+ layer npolyres POLY
+  and POLYres
+  and NP
+  and SAB
+  and-not HRP
+  and-not ACT
+ layer ppolyres POLY
+  and POLYres
+  and PP
+  and SAB
+  and-not HRP
+  and-not ACT
+ layer poly POLY
+  and-not ACT
+  and-not SAB
+  labels POLYT
+ layer pc CT
+  and POLY
+ layer ndc CT
+  and ACT
+  and NP
+  and-not NW1
+ layer pdc CT
+  and ACT
+  and PP
+  and NW1
+ layer ntc CT
+  and ACT
+  and NP
+  and NW1
+ layer ptc CT
+  and ACT
+  and PP
+  and-not NW1
+ layer m1 MET1
+  labels MET1T
+ layer m2c VIA1
+ layer m2 MET2
+  labels MET2T
+ layer m3c VIA2
+ layer m3 MET3
+  labels MET3T
+ layer m4c VIA3
+ layer m4 MET4
+  labels MET4T
+ layer m5c VIA4
+ layer m5 MET5
+  labels MET5T
+ layer t4v2 T4V2
+ layer t4m2 T4M2
+  labels T4M2T
+ layer rv RV
+ layer rdl RDL
+  labels RDLT
+ calma NW1 9 1
+ calma ACT 2 1
+ calma POLY 41 1
+ calma POLYres 41 4
+ calma POLYT 41 6
+ calma NP 52 1
+ calma PP 53 1
+ calma HRP 54 1
+ calma SAB 71 1
+ calma CT 72 1
+ calma MET1 81 1
+ calma MET1T 81 6
+ calma VIA1 91 1
+ calma MET2 82 1
+ calma MET2T 82 6
+ calma VIA2 92 1
+ calma MET3 83 1
+ calma MET3T 83 6
+ calma VIA3 93 1
+ calma MET4 84 1
+ calma MET4T 84 6
+ calma VIA4 94 1
+ calma MET5 85 1
+ calma MET5T 85 6
+ calma T4M2 103 1
+ calma T4M2T 103 6
+ calma T4V2 113 1
+ calma RV 120 1
+ calma RDL 123 1
+ calma RDLT 123 6
+ calma NVT1 17 1
+ calma PVT1 18 1
+ calma NVT3 21 1
+ calma PVT3 22 1
+ calma DGOX 27 1
+ calma TGOX 28 1
+ calma DIODE 191 12
+end
+
+mzrouter
+end
+
+drc
+ style drc variants (fast),(full)
+ scalefactor 1
+ width nwell 47 "NW width < 0.47um"
+ spacing nwell nwell 47 touching_ok "NW space < 0.47um"
+ width *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet 8 "ACT width < 0.08um"
+ width *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet 8 "ACT width < 0.08um"
+ spacing *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet 11 touching_ok "ACT space < 0.11um"
+ spacing *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet 11 touching_ok "ACT space < 0.11um"
+ width *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,npolyres,ppolyres,hrpolyres 6 "POLY width < 0.06um"
+ spacing *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet 12 touching_ok "POLY space < 0.12um"
+ spacing *poly *ndiff 5 corner_ok nfet,nlvtfet,nhvtfet,n25fet "POLY to ACT space < 0.05um"
+ spacing *poly *pdiff 5 corner_ok pfet,plvtfet,phvtfet,p25fet "POLY to ACT space < 0.05um"
+ overhang *poly nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet 14 "POLY endcap < 0.14um"
+ overhang *ndiff nfet,nlvtfet,nhvtfet,n25fet 11 "ACT extension beyond gate < 0.11um"
+ overhang *pdiff pfet,plvtfet,phvtfet,p25fet 11 "ACT extension beyond gate < 0.11um"
+ spacing ndc nfet,nlvtfet,nhvtfet,n25fet 5 touching_illegal "CT on AA to gate < 0.055um"
+ spacing pdc pfet,plvtfet,phvtfet,p25fet 5 touching_illegal "CT on AA to gate < 0.055um"
+ spacing pc *ndiff,*pdiff 6 touching_illegal "CT on POLY to AA < 0.065um"
+ surround *pdiff,pfet,plvtfet,phvtfet,p25fet nwell 15 absence_illegal "NW enclosure of P+AA < 0.15um"
+ surround *ntap nwell 15 absence_illegal "NW enclosure of N+tap < 0.15um"
+ spacing nwell *ndiff,nfet,nlvtfet,nhvtfet,n25fet 15 touching_illegal "NW to N+AA space < 0.15um"
+ width *m1 9 "MET1 width < 0.09um"
+ spacing *m1 *m1 9 touching_ok "MET1 space < 0.09um"
+ area *m1 420 9 "MET1 area < 0.042um2"
+ width *m2 10 "MET2 width < 0.10um"
+ spacing *m2 *m2 10 touching_ok "MET2 space < 0.10um"
+ area *m2 520 10 "MET2 area < 0.052um2"
+ width *m3 10 "MET3 width < 0.10um"
+ spacing *m3 *m3 10 touching_ok "MET3 space < 0.10um"
+ area *m3 520 10 "MET3 area < 0.052um2"
+ width *m4 10 "MET4 width < 0.10um"
+ spacing *m4 *m4 10 touching_ok "MET4 space < 0.10um"
+ area *m4 520 10 "MET4 area < 0.052um2"
+ width *m5 10 "MET5 width < 0.10um"
+ spacing *m5 *m5 10 touching_ok "MET5 space < 0.10um"
+ area *m5 520 10 "MET5 area < 0.052um2"
+ width *t4m2 40 "T4M2 width < 0.40um"
+ spacing *t4m2 *t4m2 40 touching_ok "T4M2 space < 0.40um"
+ width *rdl 300 "RDL width < 3.00um"
+ spacing *rdl *rdl 200 touching_ok "RDL space < 2.00um"
+end
+
+extract
+style ics55_typ
+ cscale 1
+ lambda 1.0
+ units microns
+ step 7
+ sidehalo 8
+ planeorder well 0
+ planeorder active 1
+ planeorder metal1 2
+ planeorder metal2 3
+ planeorder metal3 4
+ planeorder metal4 5
+ planeorder metal5 6
+ planeorder metal6 7
+ planeorder metal7 8
+ planeorder comment 9
+ model cumulative
+ antenna poly surface 250 none
+ antenna pc,ndc,pdc,ntc,ptc surface 10 none
+ antenna m1,m2,m3,m4,m5,t4m2 surface 5000 none
+ antenna m2c,m3c,m4c,m5c,t4v2 surface 20 none
+ antenna rv surface 200 none
+ antenna rdl surface 1000 none
+ resist (nwell)/well 550000
+ resist (pwell)/well 550000
+ resist (ndiff,ndc,ntap,ntc)/active 11500
+ resist (pdiff,pdc,ptap,ptc)/active 10220
+ resist (poly,pc)/active 11100
+ resist (npolyres)/active 269000
+ resist (ppolyres)/active 725700
+ resist (hrpolyres)/active 962130
+ resist (m1,m2c)/metal1 112
+ resist (m2,m3c)/metal2 91
+ resist (m3,m4c)/metal3 91
+ resist (m4,m5c)/metal4 91
+ resist (m5,t4v2)/metal5 91
+ resist (t4m2,rv)/metal6 24
+ resist (rdl)/metal7 15
+ contact pc 30000
+ contact ndc 37000
+ contact pdc 36000
+ contact ntc 37000
+ contact ptc 36000
+ contact m2c 2000
+ contact m3c 2000
+ contact m4c 2000
+ contact m5c 2000
+ contact t4v2 250
+ contact rv 80
+ defaultareacap poly active 110.0
+ defaultperimeter poly active 35.0
+ defaultareacap m1 metal1 57.59
+ defaultperimeter m1 metal1 34.18
+ defaultsidewall m1 metal1 9.28 0.0
+ defaultareacap m2 metal2 36.55
+ defaultperimeter m2 metal2 29.48
+ defaultsidewall m2 metal2 9.55 0.0
+ defaultareacap m3 metal3 25.62
+ defaultperimeter m3 metal3 26.92
+ defaultsidewall m3 metal3 9.71 0.0
+ defaultareacap m4 metal4 19.72
+ defaultperimeter m4 metal4 25.57
+ defaultsidewall m4 metal4 9.82 0.0
+ defaultareacap m5 metal5 16.03
+ defaultperimeter m5 metal5 26.02
+ defaultsidewall m5 metal5 11.09 0.0
+ defaultareacap t4m2 metal6 10.96
+ defaultperimeter t4m2 metal6 33.72
+ defaultsidewall t4m2 metal6 51.90 0.0
+ defaultareacap rdl metal7 7.35
+ defaultperimeter rdl metal7 31.72
+ defaultsidewall rdl metal7 93.51 0.0
+ defaultoverlap m2 metal2 m1 metal1 265.63
+ defaultsideoverlap m2 metal2 m1 metal1 49.93
+ defaultoverlap m3 metal3 m1 metal1 64.79
+ defaultsideoverlap m3 metal3 m1 metal1 34.07
+ defaultoverlap m4 metal4 m1 metal1 36.89
+ defaultsideoverlap m4 metal4 m1 metal1 29.79
+ defaultoverlap m5 metal5 m1 metal1 25.79
+ defaultsideoverlap m5 metal5 m1 metal1 29.32
+ defaultoverlap t4m2 metal6 m1 metal1 14.78
+ defaultsideoverlap t4m2 metal6 m1 metal1 37.12
+ defaultoverlap rdl metal7 m1 metal1 8.89
+ defaultsideoverlap rdl metal7 m1 metal1 33.73
+ defaultoverlap m3 metal3 m2 metal2 265.63
+ defaultsideoverlap m3 metal3 m2 metal2 50.03
+ defaultoverlap m4 metal4 m2 metal2 64.79
+ defaultsideoverlap m4 metal4 m2 metal2 34.47
+ defaultoverlap m5 metal5 m2 metal2 36.89
+ defaultsideoverlap m5 metal5 m2 metal2 32.17
+ defaultoverlap t4m2 metal6 m2 metal2 17.86
+ defaultsideoverlap t4m2 metal6 m2 metal2 39.45
+ defaultoverlap rdl metal7 m2 metal2 9.92
+ defaultsideoverlap rdl metal7 m2 metal2 34.97
+ defaultoverlap m4 metal4 m3 metal3 265.63
+ defaultsideoverlap m4 metal4 m3 metal3 50.39
+ defaultoverlap m5 metal5 m3 metal3 64.79
+ defaultsideoverlap m5 metal5 m3 metal3 37.36
+ defaultoverlap t4m2 metal6 m3 metal3 22.57
+ defaultsideoverlap t4m2 metal6 m3 metal3 42.51
+ defaultoverlap rdl metal7 m3 metal3 11.22
+ defaultsideoverlap rdl metal7 m3 metal3 36.43
+ defaultoverlap m5 metal5 m4 metal4 265.63
+ defaultsideoverlap m5 metal5 m4 metal4 54.43
+ defaultoverlap t4m2 metal6 m4 metal4 30.63
+ defaultsideoverlap t4m2 metal6 m4 metal4 46.81
+ defaultoverlap rdl metal7 m4 metal4 12.92
+ defaultsideoverlap rdl metal7 m4 metal4 38.18
+ defaultoverlap t4m2 metal6 m5 metal5 47.68
+ defaultsideoverlap t4m2 metal6 m5 metal5 53.69
+ defaultoverlap rdl metal7 m5 metal5 15.21
+ defaultsideoverlap rdl metal7 m5 metal5 40.37
+ defaultoverlap rdl metal7 t4m2 metal6 51.65
+ defaultsideoverlap rdl metal7 t4m2 metal6 63.52
+ device mosfet nm1p2_svt_lp nfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_svt_lp pfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_lvt_lp nlvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_lvt_lp plvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_hvt_lp nhvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device resistor re_npo_sab_2t npolyres poly
+ device resistor re_ppo_sab_2t ppolyres poly
+ device resistor re_hrpo_2t hrpolyres poly
+ device pdiode dio_1p2_pp_nw_lp pdiode nwell
+ device ndiode dio_1p2_np_pw_lp ndiode pwell,ptap,space/w
+style ics55_cbest
+ cscale 1
+ lambda 1.0
+ units microns
+ step 7
+ sidehalo 8
+ planeorder well 0
+ planeorder active 1
+ planeorder metal1 2
+ planeorder metal2 3
+ planeorder metal3 4
+ planeorder metal4 5
+ planeorder metal5 6
+ planeorder metal6 7
+ planeorder metal7 8
+ planeorder comment 9
+ model cumulative
+ antenna poly surface 250 none
+ antenna pc,ndc,pdc,ntc,ptc surface 10 none
+ antenna m1,m2,m3,m4,m5,t4m2 surface 5000 none
+ antenna m2c,m3c,m4c,m5c,t4v2 surface 20 none
+ antenna rv surface 200 none
+ antenna rdl surface 1000 none
+ resist (nwell)/well 550000
+ resist (pwell)/well 550000
+ resist (ndiff,ndc,ntap,ntc)/active 11500
+ resist (pdiff,pdc,ptap,ptc)/active 10220
+ resist (poly,pc)/active 11100
+ resist (npolyres)/active 269000
+ resist (ppolyres)/active 725700
+ resist (hrpolyres)/active 962130
+ resist (m1,m2c)/metal1 142
+ resist (m2,m3c)/metal2 118
+ resist (m3,m4c)/metal3 118
+ resist (m4,m5c)/metal4 118
+ resist (m5,t4v2)/metal5 118
+ resist (t4m2,rv)/metal6 31
+ resist (rdl)/metal7 18
+ contact pc 30000
+ contact ndc 37000
+ contact pdc 36000
+ contact ntc 37000
+ contact ptc 36000
+ contact m2c 2000
+ contact m3c 2000
+ contact m4c 2000
+ contact m5c 2000
+ contact t4v2 250
+ contact rv 80
+ defaultareacap poly active 110.0
+ defaultperimeter poly active 35.0
+ defaultareacap m1 metal1 52.35
+ defaultperimeter m1 metal1 32.96
+ defaultsidewall m1 metal1 8.93 0.0
+ defaultareacap m2 metal2 32.98
+ defaultperimeter m2 metal2 28.13
+ defaultsidewall m2 metal2 8.99 0.0
+ defaultareacap m3 metal3 23.17
+ defaultperimeter m3 metal3 25.77
+ defaultsidewall m3 metal3 9.14 0.0
+ defaultareacap m4 metal4 17.86
+ defaultperimeter m4 metal4 24.53
+ defaultsidewall m4 metal4 9.24 0.0
+ defaultareacap m5 metal5 14.53
+ defaultperimeter m5 metal5 25.14
+ defaultsidewall m5 metal5 10.52 0.0
+ defaultareacap t4m2 metal6 9.61
+ defaultperimeter t4m2 metal6 32.12
+ defaultsidewall t4m2 metal6 49.07 0.0
+ defaultareacap rdl metal7 6.74
+ defaultperimeter rdl metal7 31.30
+ defaultsidewall rdl metal7 98.21 0.0
+ defaultoverlap m2 metal2 m1 metal1 174.75
+ defaultsideoverlap m2 metal2 m1 metal1 43.42
+ defaultoverlap m3 metal3 m1 metal1 53.88
+ defaultsideoverlap m3 metal3 m1 metal1 31.70
+ defaultoverlap m4 metal4 m1 metal1 31.85
+ defaultsideoverlap m4 metal4 m1 metal1 28.12
+ defaultoverlap m5 metal5 m1 metal1 22.61
+ defaultsideoverlap m5 metal5 m1 metal1 28.02
+ defaultoverlap t4m2 metal6 m1 metal1 12.58
+ defaultsideoverlap t4m2 metal6 m1 metal1 34.95
+ defaultoverlap rdl metal7 m1 metal1 8.09
+ defaultsideoverlap rdl metal7 m1 metal1 33.18
+ defaultoverlap m3 metal3 m2 metal2 174.75
+ defaultsideoverlap m3 metal3 m2 metal2 43.52
+ defaultoverlap m4 metal4 m2 metal2 53.88
+ defaultsideoverlap m4 metal4 m2 metal2 32.08
+ defaultoverlap m5 metal5 m2 metal2 31.85
+ defaultsideoverlap m5 metal5 m2 metal2 30.55
+ defaultoverlap t4m2 metal6 m2 metal2 15.00
+ defaultsideoverlap t4m2 metal6 m2 metal2 36.94
+ defaultoverlap rdl metal7 m2 metal2 9.02
+ defaultsideoverlap rdl metal7 m2 metal2 34.38
+ defaultoverlap m4 metal4 m3 metal3 174.75
+ defaultsideoverlap m4 metal4 m3 metal3 43.86
+ defaultoverlap m5 metal5 m3 metal3 53.88
+ defaultsideoverlap m5 metal5 m3 metal3 35.02
+ defaultoverlap t4m2 metal6 m3 metal3 18.58
+ defaultsideoverlap t4m2 metal6 m3 metal3 39.50
+ defaultoverlap rdl metal7 m3 metal3 10.20
+ defaultsideoverlap rdl metal7 m3 metal3 35.80
+ defaultoverlap m5 metal5 m4 metal4 174.75
+ defaultsideoverlap m5 metal5 m4 metal4 47.91
+ defaultoverlap t4m2 metal6 m4 metal4 24.39
+ defaultsideoverlap t4m2 metal6 m4 metal4 43.00
+ defaultoverlap rdl metal7 m4 metal4 11.74
+ defaultsideoverlap rdl metal7 m4 metal4 37.51
+ defaultoverlap t4m2 metal6 m5 metal5 35.52
+ defaultsideoverlap t4m2 metal6 m5 metal5 48.27
+ defaultoverlap rdl metal7 m5 metal5 13.83
+ defaultsideoverlap rdl metal7 m5 metal5 39.64
+ defaultoverlap rdl metal7 t4m2 metal6 46.95
+ defaultsideoverlap rdl metal7 t4m2 metal6 62.04
+ device mosfet nm1p2_svt_lp nfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_svt_lp pfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_lvt_lp nlvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_lvt_lp plvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_hvt_lp nhvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device resistor re_npo_sab_2t npolyres poly
+ device resistor re_ppo_sab_2t ppolyres poly
+ device resistor re_hrpo_2t hrpolyres poly
+ device pdiode dio_1p2_pp_nw_lp pdiode nwell
+ device ndiode dio_1p2_np_pw_lp ndiode pwell,ptap,space/w
+style ics55_cworst
+ cscale 1
+ lambda 1.0
+ units microns
+ step 7
+ sidehalo 8
+ planeorder well 0
+ planeorder active 1
+ planeorder metal1 2
+ planeorder metal2 3
+ planeorder metal3 4
+ planeorder metal4 5
+ planeorder metal5 6
+ planeorder metal6 7
+ planeorder metal7 8
+ planeorder comment 9
+ model cumulative
+ antenna poly surface 250 none
+ antenna pc,ndc,pdc,ntc,ptc surface 10 none
+ antenna m1,m2,m3,m4,m5,t4m2 surface 5000 none
+ antenna m2c,m3c,m4c,m5c,t4v2 surface 20 none
+ antenna rv surface 200 none
+ antenna rdl surface 1000 none
+ resist (nwell)/well 550000
+ resist (pwell)/well 550000
+ resist (ndiff,ndc,ntap,ntc)/active 11500
+ resist (pdiff,pdc,ptap,ptc)/active 10220
+ resist (poly,pc)/active 11100
+ resist (npolyres)/active 269000
+ resist (ppolyres)/active 725700
+ resist (hrpolyres)/active 962130
+ resist (m1,m2c)/metal1 83
+ resist (m2,m3c)/metal2 65
+ resist (m3,m4c)/metal3 65
+ resist (m4,m5c)/metal4 65
+ resist (m5,t4v2)/metal5 65
+ resist (t4m2,rv)/metal6 17
+ resist (rdl)/metal7 12
+ contact pc 30000
+ contact ndc 37000
+ contact pdc 36000
+ contact ntc 37000
+ contact ptc 36000
+ contact m2c 2000
+ contact m3c 2000
+ contact m4c 2000
+ contact m5c 2000
+ contact t4v2 250
+ contact rv 80
+ defaultareacap poly active 110.0
+ defaultperimeter poly active 35.0
+ defaultareacap m1 metal1 63.99
+ defaultperimeter m1 metal1 35.52
+ defaultsidewall m1 metal1 9.61 0.0
+ defaultareacap m2 metal2 40.99
+ defaultperimeter m2 metal2 31.13
+ defaultsidewall m2 metal2 10.26 0.0
+ defaultareacap m3 metal3 28.65
+ defaultperimeter m3 metal3 28.32
+ defaultsidewall m3 metal3 10.43 0.0
+ defaultareacap m4 metal4 22.02
+ defaultperimeter m4 metal4 26.82
+ defaultsidewall m4 metal4 10.55 0.0
+ defaultareacap m5 metal5 17.89
+ defaultperimeter m5 metal5 27.07
+ defaultsidewall m5 metal5 11.80 0.0
+ defaultareacap t4m2 metal6 12.76
+ defaultperimeter t4m2 metal6 35.60
+ defaultsidewall t4m2 metal6 54.61 0.0
+ defaultareacap rdl metal7 8.08
+ defaultperimeter rdl metal7 32.20
+ defaultsidewall rdl metal7 88.64 0.0
+ defaultoverlap m2 metal2 m1 metal1 553.39
+ defaultsideoverlap m2 metal2 m1 metal1 62.96
+ defaultoverlap m3 metal3 m1 metal1 81.23
+ defaultsideoverlap m3 metal3 m1 metal1 37.33
+ defaultoverlap m4 metal4 m1 metal1 43.83
+ defaultsideoverlap m4 metal4 m1 metal1 31.95
+ defaultoverlap m5 metal5 m1 metal1 30.01
+ defaultsideoverlap m5 metal5 m1 metal1 30.96
+ defaultoverlap t4m2 metal6 m1 metal1 17.92
+ defaultsideoverlap t4m2 metal6 m1 metal1 39.79
+ defaultoverlap rdl metal7 m1 metal1 9.88
+ defaultsideoverlap rdl metal7 m1 metal1 34.39
+ defaultoverlap m3 metal3 m2 metal2 553.39
+ defaultsideoverlap m3 metal3 m2 metal2 63.07
+ defaultoverlap m4 metal4 m2 metal2 81.23
+ defaultsideoverlap m4 metal4 m2 metal2 37.75
+ defaultoverlap m5 metal5 m2 metal2 43.83
+ defaultsideoverlap m5 metal5 m2 metal2 34.26
+ defaultoverlap t4m2 metal6 m2 metal2 22.07
+ defaultsideoverlap t4m2 metal6 m2 metal2 42.60
+ defaultoverlap rdl metal7 m2 metal2 11.03
+ defaultsideoverlap rdl metal7 m2 metal2 35.66
+ defaultoverlap m4 metal4 m3 metal3 553.39
+ defaultsideoverlap m4 metal4 m3 metal3 63.45
+ defaultoverlap m5 metal5 m3 metal3 81.23
+ defaultsideoverlap m5 metal5 m3 metal3 40.59
+ defaultoverlap t4m2 metal6 m3 metal3 28.73
+ defaultsideoverlap t4m2 metal6 m3 metal3 46.41
+ defaultoverlap rdl metal7 m3 metal3 12.47
+ defaultsideoverlap rdl metal7 m3 metal3 37.16
+ defaultoverlap m5 metal5 m4 metal4 553.39
+ defaultsideoverlap m5 metal5 m4 metal4 67.50
+ defaultoverlap t4m2 metal6 m4 metal4 41.15
+ defaultsideoverlap t4m2 metal6 m4 metal4 52.03
+ defaultoverlap rdl metal7 m4 metal4 14.35
+ defaultsideoverlap rdl metal7 m4 metal4 38.97
+ defaultoverlap t4m2 metal6 m5 metal5 72.49
+ defaultsideoverlap t4m2 metal6 m5 metal5 61.91
+ defaultoverlap rdl metal7 m5 metal5 16.90
+ defaultsideoverlap rdl metal7 m5 metal5 41.23
+ defaultoverlap rdl metal7 t4m2 metal6 57.39
+ defaultsideoverlap rdl metal7 t4m2 metal6 65.25
+ device mosfet nm1p2_svt_lp nfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_svt_lp pfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_lvt_lp nlvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_lvt_lp plvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_hvt_lp nhvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device resistor re_npo_sab_2t npolyres poly
+ device resistor re_ppo_sab_2t ppolyres poly
+ device resistor re_hrpo_2t hrpolyres poly
+ device pdiode dio_1p2_pp_nw_lp pdiode nwell
+ device ndiode dio_1p2_np_pw_lp ndiode pwell,ptap,space/w
+style ics55_rcbest
+ cscale 1
+ lambda 1.0
+ units microns
+ step 7
+ sidehalo 8
+ planeorder well 0
+ planeorder active 1
+ planeorder metal1 2
+ planeorder metal2 3
+ planeorder metal3 4
+ planeorder metal4 5
+ planeorder metal5 6
+ planeorder metal6 7
+ planeorder metal7 8
+ planeorder comment 9
+ model cumulative
+ antenna poly surface 250 none
+ antenna pc,ndc,pdc,ntc,ptc surface 10 none
+ antenna m1,m2,m3,m4,m5,t4m2 surface 5000 none
+ antenna m2c,m3c,m4c,m5c,t4v2 surface 20 none
+ antenna rv surface 200 none
+ antenna rdl surface 1000 none
+ resist (nwell)/well 550000
+ resist (pwell)/well 550000
+ resist (ndiff,ndc,ntap,ntc)/active 11500
+ resist (pdiff,pdc,ptap,ptc)/active 10220
+ resist (poly,pc)/active 11100
+ resist (npolyres)/active 269000
+ resist (ppolyres)/active 725700
+ resist (hrpolyres)/active 962130
+ resist (m1,m2c)/metal1 83
+ resist (m2,m3c)/metal2 65
+ resist (m3,m4c)/metal3 65
+ resist (m4,m5c)/metal4 65
+ resist (m5,t4v2)/metal5 65
+ resist (t4m2,rv)/metal6 17
+ resist (rdl)/metal7 12
+ contact pc 30000
+ contact ndc 37000
+ contact pdc 36000
+ contact ntc 37000
+ contact ptc 36000
+ contact m2c 1800
+ contact m3c 1800
+ contact m4c 1800
+ contact m5c 1800
+ contact t4v2 225
+ contact rv 72
+ defaultareacap poly active 110.0
+ defaultperimeter poly active 35.0
+ defaultareacap m1 metal1 52.35
+ defaultperimeter m1 metal1 33.96
+ defaultsidewall m1 metal1 9.92 0.0
+ defaultareacap m2 metal2 33.23
+ defaultperimeter m2 metal2 29.28
+ defaultsidewall m2 metal2 10.20 0.0
+ defaultareacap m3 metal3 23.29
+ defaultperimeter m3 metal3 26.74
+ defaultsidewall m3 metal3 10.35 0.0
+ defaultareacap m4 metal4 17.93
+ defaultperimeter m4 metal4 25.40
+ defaultsidewall m4 metal4 10.46 0.0
+ defaultareacap m5 metal5 14.58
+ defaultperimeter m5 metal5 25.85
+ defaultsidewall m5 metal5 11.75 0.0
+ defaultareacap t4m2 metal6 9.96
+ defaultperimeter t4m2 metal6 33.56
+ defaultsidewall t4m2 metal6 55.57 0.0
+ defaultareacap rdl metal7 6.68
+ defaultperimeter rdl metal7 31.49
+ defaultsidewall rdl metal7 100.94 0.0
+ defaultoverlap m2 metal2 m1 metal1 241.48
+ defaultsideoverlap m2 metal2 m1 metal1 49.60
+ defaultoverlap m3 metal3 m1 metal1 58.90
+ defaultsideoverlap m3 metal3 m1 metal1 33.84
+ defaultoverlap m4 metal4 m1 metal1 33.54
+ defaultsideoverlap m4 metal4 m1 metal1 29.59
+ defaultoverlap m5 metal5 m1 metal1 23.44
+ defaultsideoverlap m5 metal5 m1 metal1 29.12
+ defaultoverlap t4m2 metal6 m1 metal1 13.44
+ defaultsideoverlap t4m2 metal6 m1 metal1 36.93
+ defaultoverlap rdl metal7 m1 metal1 8.09
+ defaultsideoverlap rdl metal7 m1 metal1 33.49
+ defaultoverlap m3 metal3 m2 metal2 241.48
+ defaultsideoverlap m3 metal3 m2 metal2 49.70
+ defaultoverlap m4 metal4 m2 metal2 58.90
+ defaultsideoverlap m4 metal4 m2 metal2 34.23
+ defaultoverlap m5 metal5 m2 metal2 33.54
+ defaultsideoverlap m5 metal5 m2 metal2 31.95
+ defaultoverlap t4m2 metal6 m2 metal2 16.24
+ defaultsideoverlap t4m2 metal6 m2 metal2 39.24
+ defaultoverlap rdl metal7 m2 metal2 9.02
+ defaultsideoverlap rdl metal7 m2 metal2 34.71
+ defaultoverlap m4 metal4 m3 metal3 241.48
+ defaultsideoverlap m4 metal4 m3 metal3 50.05
+ defaultoverlap m5 metal5 m3 metal3 58.90
+ defaultsideoverlap m5 metal5 m3 metal3 37.10
+ defaultoverlap t4m2 metal6 m3 metal3 20.51
+ defaultsideoverlap t4m2 metal6 m3 metal3 42.28
+ defaultoverlap rdl metal7 m3 metal3 10.20
+ defaultsideoverlap rdl metal7 m3 metal3 36.15
+ defaultoverlap m5 metal5 m4 metal4 241.48
+ defaultsideoverlap m5 metal5 m4 metal4 54.05
+ defaultoverlap t4m2 metal6 m4 metal4 27.85
+ defaultsideoverlap t4m2 metal6 m4 metal4 46.56
+ defaultoverlap rdl metal7 m4 metal4 11.74
+ defaultsideoverlap rdl metal7 m4 metal4 37.88
+ defaultoverlap t4m2 metal6 m5 metal5 43.34
+ defaultsideoverlap t4m2 metal6 m5 metal5 53.39
+ defaultoverlap rdl metal7 m5 metal5 13.83
+ defaultsideoverlap rdl metal7 m5 metal5 40.04
+ defaultoverlap rdl metal7 t4m2 metal6 46.95
+ defaultsideoverlap rdl metal7 t4m2 metal6 62.68
+ device mosfet nm1p2_svt_lp nfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_svt_lp pfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_lvt_lp nlvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_lvt_lp plvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_hvt_lp nhvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device resistor re_npo_sab_2t npolyres poly
+ device resistor re_ppo_sab_2t ppolyres poly
+ device resistor re_hrpo_2t hrpolyres poly
+ device pdiode dio_1p2_pp_nw_lp pdiode nwell
+ device ndiode dio_1p2_np_pw_lp ndiode pwell,ptap,space/w
+style ics55_rcworst
+ cscale 1
+ lambda 1.0
+ units microns
+ step 7
+ sidehalo 8
+ planeorder well 0
+ planeorder active 1
+ planeorder metal1 2
+ planeorder metal2 3
+ planeorder metal3 4
+ planeorder metal4 5
+ planeorder metal5 6
+ planeorder metal6 7
+ planeorder metal7 8
+ planeorder comment 9
+ model cumulative
+ antenna poly surface 250 none
+ antenna pc,ndc,pdc,ntc,ptc surface 10 none
+ antenna m1,m2,m3,m4,m5,t4m2 surface 5000 none
+ antenna m2c,m3c,m4c,m5c,t4v2 surface 20 none
+ antenna rv surface 200 none
+ antenna rdl surface 1000 none
+ resist (nwell)/well 550000
+ resist (pwell)/well 550000
+ resist (ndiff,ndc,ntap,ntc)/active 11500
+ resist (pdiff,pdc,ptap,ptc)/active 10220
+ resist (poly,pc)/active 11100
+ resist (npolyres)/active 269000
+ resist (ppolyres)/active 725700
+ resist (hrpolyres)/active 962130
+ resist (m1,m2c)/metal1 142
+ resist (m2,m3c)/metal2 118
+ resist (m3,m4c)/metal3 118
+ resist (m4,m5c)/metal4 118
+ resist (m5,t4v2)/metal5 118
+ resist (t4m2,rv)/metal6 31
+ resist (rdl)/metal7 18
+ contact pc 30000
+ contact ndc 37000
+ contact pdc 36000
+ contact ntc 37000
+ contact ptc 36000
+ contact m2c 2200
+ contact m3c 2200
+ contact m4c 2200
+ contact m5c 2200
+ contact t4v2 275
+ contact rv 88
+ defaultareacap poly active 110.0
+ defaultperimeter poly active 35.0
+ defaultareacap m1 metal1 63.99
+ defaultperimeter m1 metal1 34.43
+ defaultsidewall m1 metal1 8.63 0.0
+ defaultareacap m2 metal2 40.61
+ defaultperimeter m2 metal2 29.71
+ defaultsidewall m2 metal2 8.89 0.0
+ defaultareacap m3 metal3 28.47
+ defaultperimeter m3 metal3 27.13
+ defaultsidewall m3 metal3 9.05 0.0
+ defaultareacap m4 metal4 21.91
+ defaultperimeter m4 metal4 25.77
+ defaultsidewall m4 metal4 9.17 0.0
+ defaultareacap m5 metal5 17.81
+ defaultperimeter m5 metal5 26.21
+ defaultsidewall m5 metal5 10.42 0.0
+ defaultareacap t4m2 metal6 12.18
+ defaultperimeter t4m2 metal6 33.92
+ defaultsidewall t4m2 metal6 48.17 0.0
+ defaultareacap rdl metal7 8.17
+ defaultperimeter rdl metal7 31.98
+ defaultsidewall rdl metal7 85.83 0.0
+ defaultoverlap m2 metal2 m1 metal1 295.14
+ defaultsideoverlap m2 metal2 m1 metal1 50.31
+ defaultoverlap m3 metal3 m1 metal1 71.99
+ defaultsideoverlap m3 metal3 m1 metal1 34.34
+ defaultoverlap m4 metal4 m1 metal1 40.99
+ defaultsideoverlap m4 metal4 m1 metal1 30.03
+ defaultoverlap m5 metal5 m1 metal1 28.65
+ defaultsideoverlap m5 metal5 m1 metal1 29.54
+ defaultoverlap t4m2 metal6 m1 metal1 16.42
+ defaultsideoverlap t4m2 metal6 m1 metal1 37.34
+ defaultoverlap rdl metal7 m1 metal1 9.88
+ defaultsideoverlap rdl metal7 m1 metal1 34.02
+ defaultoverlap m3 metal3 m2 metal2 295.14
+ defaultsideoverlap m3 metal3 m2 metal2 50.42
+ defaultoverlap m4 metal4 m2 metal2 71.99
+ defaultsideoverlap m4 metal4 m2 metal2 34.75
+ defaultoverlap m5 metal5 m2 metal2 40.99
+ defaultsideoverlap m5 metal5 m2 metal2 32.42
+ defaultoverlap t4m2 metal6 m2 metal2 19.85
+ defaultsideoverlap t4m2 metal6 m2 metal2 39.69
+ defaultoverlap rdl metal7 m2 metal2 11.03
+ defaultsideoverlap rdl metal7 m2 metal2 35.27
+ defaultoverlap m4 metal4 m3 metal3 295.14
+ defaultsideoverlap m4 metal4 m3 metal3 50.79
+ defaultoverlap m5 metal5 m3 metal3 71.99
+ defaultsideoverlap m5 metal5 m3 metal3 37.66
+ defaultoverlap t4m2 metal6 m3 metal3 25.07
+ defaultsideoverlap t4m2 metal6 m3 metal3 42.77
+ defaultoverlap rdl metal7 m3 metal3 12.47
+ defaultsideoverlap rdl metal7 m3 metal3 36.75
+ defaultoverlap m5 metal5 m4 metal4 295.14
+ defaultsideoverlap m5 metal5 m4 metal4 54.88
+ defaultoverlap t4m2 metal6 m4 metal4 34.04
+ defaultsideoverlap t4m2 metal6 m4 metal4 47.10
+ defaultoverlap rdl metal7 m4 metal4 14.35
+ defaultsideoverlap rdl metal7 m4 metal4 38.53
+ defaultoverlap t4m2 metal6 m5 metal5 52.97
+ defaultsideoverlap t4m2 metal6 m5 metal5 54.03
+ defaultoverlap rdl metal7 m5 metal5 16.90
+ defaultsideoverlap rdl metal7 m5 metal5 40.76
+ defaultoverlap rdl metal7 t4m2 metal6 57.39
+ defaultsideoverlap rdl metal7 t4m2 metal6 64.54
+ device mosfet nm1p2_svt_lp nfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_svt_lp pfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_lvt_lp nlvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_lvt_lp plvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm1p2_hvt_lp nhvtfet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
+ device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device resistor re_npo_sab_2t npolyres poly
+ device resistor re_ppo_sab_2t ppolyres poly
+ device resistor re_hrpo_2t hrpolyres poly
+ device pdiode dio_1p2_pp_nw_lp pdiode nwell
+ device ndiode dio_1p2_np_pw_lp ndiode pwell,ptap,space/w
+end
+
+wiring
+end
+
+router
+end
+
+plowing
+end
+
+plot
+end
+
+lef
+ masterslice obs OVERLAP NVT1 PVT1 NVT3 PVT3
+ masterslice poly POLY
+ masterslice ndiff ACT
+ masterslice nwell NW1 PP
+ masterslice pwell NP
+ routing m1 MET1
+ routing m2 MET2
+ routing m3 MET3
+ routing m4 MET4
+ routing m5 MET5
+ routing t4m2 T4M2
+ routing rdl RDL
+ cut pc CT
+ cut m2c VIA1
+ cut m3c VIA2
+ cut m4c VIA3
+ cut m5c VIA4
+ cut t4v2 T4V2
+ cut rv RV
+end

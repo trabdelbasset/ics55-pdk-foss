@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>Run ICS55 LVS / Netlist Extract</description>
+ <version>1.0</version>
+ <category>lvs</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>2</priority>
+ <shortcut/>
+ <show-in-menu>true</show-in-menu>
+ <group-name>ics55_lvs</group-name>
+ <menu-path>ics55_menu&gt;end("ICS55 PDK").end</menu-path>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name/>
+ <text>import os
+import subprocess
+import tempfile
+import pya
+
+mw = pya.Application.instance().main_window()
+view = mw.current_view()
+if view is None or not view.active_cellview().is_valid():
+    pya.MessageBox.warning("ICS55 LVS", "Open a layout first.", pya.MessageBox.Ok)
+else:
+    cv = view.active_cellview()
+    cell = cv.cell
+    layout = cv.layout()
+    lvs_script = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lvs", "ics55.lvs"))
+    sch = pya.FileDialog.ask_open_file_name("Select SPICE Schematic (Cancel for Extract Only)", "", "SPICE (*.spice *.sp *.cir *.cdl);;All (*)")
+    with tempfile.TemporaryDirectory() as td:
+        gds_path = os.path.join(td, "active.gds")
+        db_path = os.path.join(td, "ics55_lvs.lvsdb")
+        out_cir = os.path.join(os.path.dirname(cv.filename()) or td, f"{cell.name}_extracted.spice")
+        layout.write(gds_path)
+        cmd = ["klayout", "-b", "-r", lvs_script, "-rd", f"input={gds_path}", "-rd", f"top_cell={cell.name}", "-rd", f"report={db_path}", "-rd", f"output_netlist={out_cir}"]
+        if sch:
+            cmd += ["-rd", f"schematic={sch}"]
+        subprocess.run(cmd, check=True)
+        l2n = pya.LayoutVsSchematic()
+        l2n.read(db_path)
+        idx = view.add_l2ndb(l2n)
+        view.show_l2ndb(idx, cv.index())
+</text>
+</klayout-macro>

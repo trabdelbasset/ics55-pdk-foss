@@ -1,0 +1,14 @@
+set _magic_dir [file dirname [file normalize [info script]]]
+tech load $_magic_dir/ics55.tech
+set _scalefac [tech lambda]
+if {[lindex $_scalefac 1] < 10} {
+    scalegrid 1 10
+}
+drc euclidean on
+drc style drc(full)
+drc off
+catch {random seed}
+ext2spice scale off
+cif istyle ics55
+cif ostyle gdsii
+extract style ics55_typ

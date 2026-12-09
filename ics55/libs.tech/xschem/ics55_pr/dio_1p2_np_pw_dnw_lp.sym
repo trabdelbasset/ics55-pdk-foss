@@ -1,0 +1,20 @@
+v {xschem version=3.4.5 file_version=1.2}
+G {}
+K {type=diode
+format="@name @pinlist @model area=@area pj=@pj m=@m"
+template="name=D1 model=dio_1p2_np_pw_dnw_lp area=1p pj=4u m=1"
+}
+V {}
+S {}
+E {}
+L 4 0 -30 0 -7.5 {}
+L 4 0 7.5 0 30 {}
+L 4 -10 7.5 10 7.5 {}
+P 4 4 0 7.5 -10 -7.5 10 -7.5 0 7.5 {fill=true}
+B 5 -2.5 -32.5 2.5 -27.5 {name=POS dir=inout pinnumber=1}
+B 5 -2.5 27.5 2.5 32.5 {name=NEG dir=inout pinnumber=2}
+T {@name} 15 -22.5 0 0 0.2 0.2 {}
+T {@model} 15 -8.75 0 0 0.18 0.18 {}
+T {A=@area} 15 5 0 0 0.18 0.18 {layer=13}
+T {+} -10 -25 0 0 0.16 0.16 {layer=7}
+T {-} -10 15 0 0 0.16 0.16 {layer=7}

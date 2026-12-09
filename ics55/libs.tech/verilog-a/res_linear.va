@@ -1,0 +1,9 @@
+`include "disciplines.vams"
+module res_linear(p, n);
+  inout p, n;
+  electrical p, n;
+  parameter real r = 1000.0 from (0:inf);
+  analog begin
+    I(p, n) <+ V(p, n) / r;
+  end
+endmodule

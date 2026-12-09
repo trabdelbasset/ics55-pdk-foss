@@ -1,0 +1,1796 @@
+{
+  "process": "ICsprout_55LLULP_1P6M_5lc_V1p1",
+  "half_node_scale_factor": 0.9,
+  "units": {
+    "length": "um",
+    "resistance": "ohm",
+    "conductivity": "S/m"
+  },
+  "corners": {
+    "TYP": {
+      "dielectrics": [
+        {
+          "name": "FOXA",
+          "z_min_um": 0.0,
+          "thickness_um": 0.1682,
+          "er": 4.0
+        },
+        {
+          "name": "FOXB",
+          "z_min_um": 0.1682,
+          "thickness_um": 0.15,
+          "er": 4.0
+        },
+        {
+          "name": "GOX",
+          "z_min_um": 0.3182,
+          "thickness_um": 0.0018,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP1",
+          "z_min_um": 0.32,
+          "thickness_um": 0.0,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP2",
+          "z_min_um": 0.32,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "PO_SP3",
+          "z_min_um": 0.32,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1a",
+          "z_min_um": 0.32,
+          "thickness_um": 0.035,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1b1",
+          "z_min_um": 0.355,
+          "thickness_um": 0.275,
+          "er": 4.0
+        },
+        {
+          "name": "ILD1b2",
+          "z_min_um": 0.63,
+          "thickness_um": 0.01,
+          "er": 4.0
+        },
+        {
+          "name": "IMD1a",
+          "z_min_um": 0.64,
+          "thickness_um": 0.03,
+          "er": 5.0
+        },
+        {
+          "name": "IMD1b",
+          "z_min_um": 0.67,
+          "thickness_um": 0.14,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2a",
+          "z_min_um": 0.81,
+          "thickness_um": 0.05,
+          "er": 5.0
+        },
+        {
+          "name": "IMD2b1",
+          "z_min_um": 0.86,
+          "thickness_um": 0.07,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2b2",
+          "z_min_um": 0.93,
+          "thickness_um": 0.21,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3a",
+          "z_min_um": 1.14,
+          "thickness_um": 0.05,
+          "er": 5.0
+        },
+        {
+          "name": "IMD3b1",
+          "z_min_um": 1.19,
+          "thickness_um": 0.07,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3b2",
+          "z_min_um": 1.26,
+          "thickness_um": 0.21,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4a",
+          "z_min_um": 1.47,
+          "thickness_um": 0.05,
+          "er": 5.0
+        },
+        {
+          "name": "IMD4b1",
+          "z_min_um": 1.52,
+          "thickness_um": 0.07,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4b2",
+          "z_min_um": 1.59,
+          "thickness_um": 0.21,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5a",
+          "z_min_um": 1.8,
+          "thickness_um": 0.05,
+          "er": 5.0
+        },
+        {
+          "name": "IMD5b1",
+          "z_min_um": 1.85,
+          "thickness_um": 0.07,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5b2",
+          "z_min_um": 1.92,
+          "thickness_um": 0.21,
+          "er": 3.0
+        },
+        {
+          "name": "IMD7a",
+          "z_min_um": 2.13,
+          "thickness_um": 0.075,
+          "er": 7.0
+        },
+        {
+          "name": "IMD7b2",
+          "z_min_um": 2.205,
+          "thickness_um": 0.7,
+          "er": 4.0
+        },
+        {
+          "name": "IMD7b1",
+          "z_min_um": 2.905,
+          "thickness_um": 0.9,
+          "er": 4.0
+        },
+        {
+          "name": "PASS1",
+          "z_min_um": 3.805,
+          "thickness_um": 0.075,
+          "er": 7.0
+        },
+        {
+          "name": "PASS2",
+          "z_min_um": 3.88,
+          "thickness_um": 0.4,
+          "er": 4.0
+        },
+        {
+          "name": "PASS3",
+          "z_min_um": 4.28,
+          "thickness_um": 0.075,
+          "er": 7.0
+        },
+        {
+          "name": "PASS4",
+          "z_min_um": 4.355,
+          "thickness_um": 0.2,
+          "er": 4.0
+        },
+        {
+          "name": "PASS5",
+          "z_min_um": 4.555,
+          "thickness_um": 0.4,
+          "er": 4.0
+        },
+        {
+          "name": "PASS6",
+          "z_min_um": 4.955,
+          "thickness_um": 0.6,
+          "er": 7.0
+        }
+      ],
+      "metals": [
+        {
+          "name": "MET1",
+          "gds": [
+            81,
+            1
+          ],
+          "z_min_um": 0.63,
+          "thickness_um": 0.18,
+          "rsh_ohm_per_sq": 0.1122,
+          "conductivity_s_per_m": 49514755.4,
+          "min_width_silicon_um": 0.081,
+          "min_space_silicon_um": 0.081
+        },
+        {
+          "name": "MET2",
+          "gds": [
+            82,
+            1
+          ],
+          "z_min_um": 0.93,
+          "thickness_um": 0.21,
+          "rsh_ohm_per_sq": 0.0914,
+          "conductivity_s_per_m": 52099614.5,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET3",
+          "gds": [
+            83,
+            1
+          ],
+          "z_min_um": 1.26,
+          "thickness_um": 0.21,
+          "rsh_ohm_per_sq": 0.0914,
+          "conductivity_s_per_m": 52099614.5,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET4",
+          "gds": [
+            84,
+            1
+          ],
+          "z_min_um": 1.59,
+          "thickness_um": 0.21,
+          "rsh_ohm_per_sq": 0.0914,
+          "conductivity_s_per_m": 52099614.5,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET5",
+          "gds": [
+            85,
+            1
+          ],
+          "z_min_um": 1.92,
+          "thickness_um": 0.21,
+          "rsh_ohm_per_sq": 0.0914,
+          "conductivity_s_per_m": 52099614.5,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "T4M2",
+          "gds": [
+            103,
+            1
+          ],
+          "z_min_um": 2.905,
+          "thickness_um": 0.9,
+          "rsh_ohm_per_sq": 0.0239,
+          "conductivity_s_per_m": 46490004.6,
+          "min_width_silicon_um": 0.36,
+          "min_space_silicon_um": 0.36
+        },
+        {
+          "name": "RDL",
+          "gds": [
+            123,
+            1
+          ],
+          "z_min_um": 4.555,
+          "thickness_um": 1.45,
+          "rsh_ohm_per_sq": 0.0151,
+          "conductivity_s_per_m": 45672528.0,
+          "min_width_silicon_um": 2.7,
+          "min_space_silicon_um": 1.8
+        }
+      ],
+      "vias": [
+        {
+          "name": "RV",
+          "gds": [
+            120,
+            1
+          ],
+          "lower": "T4M2",
+          "upper": "RDL",
+          "resistance_ohm": 0.08,
+          "area_um2": 7.29
+        },
+        {
+          "name": "T4V2",
+          "gds": [
+            113,
+            1
+          ],
+          "lower": "MET5",
+          "upper": "T4M2",
+          "resistance_ohm": 0.25,
+          "area_um2": 0.104976
+        },
+        {
+          "name": "VIA4",
+          "gds": [
+            94,
+            1
+          ],
+          "lower": "MET4",
+          "upper": "MET5",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA3",
+          "gds": [
+            93,
+            1
+          ],
+          "lower": "MET3",
+          "upper": "MET4",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA2",
+          "gds": [
+            92,
+            1
+          ],
+          "lower": "MET2",
+          "upper": "MET3",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA1",
+          "gds": [
+            91,
+            1
+          ],
+          "lower": "MET1",
+          "upper": "MET2",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        }
+      ]
+    },
+    "Cbest": {
+      "dielectrics": [
+        {
+          "name": "FOXA",
+          "z_min_um": 0.0,
+          "thickness_um": 0.21502,
+          "er": 4.0
+        },
+        {
+          "name": "FOXB",
+          "z_min_um": 0.21502,
+          "thickness_um": 0.135,
+          "er": 4.0
+        },
+        {
+          "name": "GOX",
+          "z_min_um": 0.35002,
+          "thickness_um": 0.00198,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP1",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP2",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "PO_SP3",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1a",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0385,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1b1",
+          "z_min_um": 0.3905,
+          "thickness_um": 0.3025,
+          "er": 4.0
+        },
+        {
+          "name": "ILD1b2",
+          "z_min_um": 0.693,
+          "thickness_um": 0.011,
+          "er": 4.0
+        },
+        {
+          "name": "IMD1a",
+          "z_min_um": 0.704,
+          "thickness_um": 0.033,
+          "er": 5.0
+        },
+        {
+          "name": "IMD1b",
+          "z_min_um": 0.737,
+          "thickness_um": 0.118,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2a",
+          "z_min_um": 0.855,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD2b1",
+          "z_min_um": 0.91,
+          "thickness_um": 0.119,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2b2",
+          "z_min_um": 1.029,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3a",
+          "z_min_um": 1.218,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD3b1",
+          "z_min_um": 1.273,
+          "thickness_um": 0.119,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3b2",
+          "z_min_um": 1.392,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4a",
+          "z_min_um": 1.581,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD4b1",
+          "z_min_um": 1.636,
+          "thickness_um": 0.119,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4b2",
+          "z_min_um": 1.755,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5a",
+          "z_min_um": 1.944,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD5b1",
+          "z_min_um": 1.999,
+          "thickness_um": 0.119,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5b2",
+          "z_min_um": 2.118,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD7a",
+          "z_min_um": 2.307,
+          "thickness_um": 0.0825,
+          "er": 7.0
+        },
+        {
+          "name": "IMD7b2",
+          "z_min_um": 2.3895,
+          "thickness_um": 0.95,
+          "er": 4.0
+        },
+        {
+          "name": "IMD7b1",
+          "z_min_um": 3.3395,
+          "thickness_um": 0.81,
+          "er": 4.0
+        },
+        {
+          "name": "PASS1",
+          "z_min_um": 4.1495,
+          "thickness_um": 0.0825,
+          "er": 7.0
+        },
+        {
+          "name": "PASS2",
+          "z_min_um": 4.232,
+          "thickness_um": 0.44,
+          "er": 4.0
+        },
+        {
+          "name": "PASS3",
+          "z_min_um": 4.672,
+          "thickness_um": 0.0825,
+          "er": 7.0
+        },
+        {
+          "name": "PASS4",
+          "z_min_um": 4.7545,
+          "thickness_um": 0.22,
+          "er": 4.0
+        },
+        {
+          "name": "PASS5",
+          "z_min_um": 4.9745,
+          "thickness_um": 0.44,
+          "er": 4.0
+        },
+        {
+          "name": "PASS6",
+          "z_min_um": 5.4145,
+          "thickness_um": 0.66,
+          "er": 7.0
+        }
+      ],
+      "metals": [
+        {
+          "name": "MET1",
+          "gds": [
+            81,
+            1
+          ],
+          "z_min_um": 0.693,
+          "thickness_um": 0.162,
+          "rsh_ohm_per_sq": 0.1417,
+          "conductivity_s_per_m": 43562734.7,
+          "min_width_silicon_um": 0.081,
+          "min_space_silicon_um": 0.081
+        },
+        {
+          "name": "MET2",
+          "gds": [
+            82,
+            1
+          ],
+          "z_min_um": 1.029,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET3",
+          "gds": [
+            83,
+            1
+          ],
+          "z_min_um": 1.392,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET4",
+          "gds": [
+            84,
+            1
+          ],
+          "z_min_um": 1.755,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET5",
+          "gds": [
+            85,
+            1
+          ],
+          "z_min_um": 2.118,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "T4M2",
+          "gds": [
+            103,
+            1
+          ],
+          "z_min_um": 3.3395,
+          "thickness_um": 0.81,
+          "rsh_ohm_per_sq": 0.03092,
+          "conductivity_s_per_m": 39927810.5,
+          "min_width_silicon_um": 0.36,
+          "min_space_silicon_um": 0.36
+        },
+        {
+          "name": "RDL",
+          "gds": [
+            123,
+            1
+          ],
+          "z_min_um": 4.9745,
+          "thickness_um": 1.305,
+          "rsh_ohm_per_sq": 0.01846,
+          "conductivity_s_per_m": 41510483.5,
+          "min_width_silicon_um": 2.7,
+          "min_space_silicon_um": 1.8
+        }
+      ],
+      "vias": [
+        {
+          "name": "RV",
+          "gds": [
+            120,
+            1
+          ],
+          "lower": "T4M2",
+          "upper": "RDL",
+          "resistance_ohm": 0.08,
+          "area_um2": 7.29
+        },
+        {
+          "name": "T4V2",
+          "gds": [
+            113,
+            1
+          ],
+          "lower": "MET5",
+          "upper": "T4M2",
+          "resistance_ohm": 0.25,
+          "area_um2": 0.104976
+        },
+        {
+          "name": "VIA4",
+          "gds": [
+            94,
+            1
+          ],
+          "lower": "MET4",
+          "upper": "MET5",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA3",
+          "gds": [
+            93,
+            1
+          ],
+          "lower": "MET3",
+          "upper": "MET4",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA2",
+          "gds": [
+            92,
+            1
+          ],
+          "lower": "MET2",
+          "upper": "MET3",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA1",
+          "gds": [
+            91,
+            1
+          ],
+          "lower": "MET1",
+          "upper": "MET2",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        }
+      ]
+    },
+    "Cworst": {
+      "dielectrics": [
+        {
+          "name": "FOXA",
+          "z_min_um": 0.0,
+          "thickness_um": 0.12138,
+          "er": 4.0
+        },
+        {
+          "name": "FOXB",
+          "z_min_um": 0.12138,
+          "thickness_um": 0.165,
+          "er": 4.0
+        },
+        {
+          "name": "GOX",
+          "z_min_um": 0.28638,
+          "thickness_um": 0.00162,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP1",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP2",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "PO_SP3",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1a",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0315,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1b1",
+          "z_min_um": 0.3195,
+          "thickness_um": 0.2475,
+          "er": 4.0
+        },
+        {
+          "name": "ILD1b2",
+          "z_min_um": 0.567,
+          "thickness_um": 0.009,
+          "er": 4.0
+        },
+        {
+          "name": "IMD1a",
+          "z_min_um": 0.576,
+          "thickness_um": 0.027,
+          "er": 5.0
+        },
+        {
+          "name": "IMD1b",
+          "z_min_um": 0.603,
+          "thickness_um": 0.162,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2a",
+          "z_min_um": 0.765,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD2b1",
+          "z_min_um": 0.81,
+          "thickness_um": 0.021,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2b2",
+          "z_min_um": 0.831,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3a",
+          "z_min_um": 1.062,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD3b1",
+          "z_min_um": 1.107,
+          "thickness_um": 0.021,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3b2",
+          "z_min_um": 1.128,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4a",
+          "z_min_um": 1.359,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD4b1",
+          "z_min_um": 1.404,
+          "thickness_um": 0.021,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4b2",
+          "z_min_um": 1.425,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5a",
+          "z_min_um": 1.656,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD5b1",
+          "z_min_um": 1.701,
+          "thickness_um": 0.021,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5b2",
+          "z_min_um": 1.722,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD7a",
+          "z_min_um": 1.953,
+          "thickness_um": 0.0675,
+          "er": 7.0
+        },
+        {
+          "name": "IMD7b2",
+          "z_min_um": 2.0205,
+          "thickness_um": 0.45,
+          "er": 4.0
+        },
+        {
+          "name": "IMD7b1",
+          "z_min_um": 2.4705,
+          "thickness_um": 0.99,
+          "er": 4.0
+        },
+        {
+          "name": "PASS1",
+          "z_min_um": 3.4605,
+          "thickness_um": 0.0675,
+          "er": 7.0
+        },
+        {
+          "name": "PASS2",
+          "z_min_um": 3.528,
+          "thickness_um": 0.36,
+          "er": 4.0
+        },
+        {
+          "name": "PASS3",
+          "z_min_um": 3.888,
+          "thickness_um": 0.0675,
+          "er": 7.0
+        },
+        {
+          "name": "PASS4",
+          "z_min_um": 3.9555,
+          "thickness_um": 0.18,
+          "er": 4.0
+        },
+        {
+          "name": "PASS5",
+          "z_min_um": 4.1355,
+          "thickness_um": 0.36,
+          "er": 4.0
+        },
+        {
+          "name": "PASS6",
+          "z_min_um": 4.4955,
+          "thickness_um": 0.54,
+          "er": 7.0
+        }
+      ],
+      "metals": [
+        {
+          "name": "MET1",
+          "gds": [
+            81,
+            1
+          ],
+          "z_min_um": 0.567,
+          "thickness_um": 0.198,
+          "rsh_ohm_per_sq": 0.0827,
+          "conductivity_s_per_m": 61070194.1,
+          "min_width_silicon_um": 0.081,
+          "min_space_silicon_um": 0.081
+        },
+        {
+          "name": "MET2",
+          "gds": [
+            82,
+            1
+          ],
+          "z_min_um": 0.831,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET3",
+          "gds": [
+            83,
+            1
+          ],
+          "z_min_um": 1.128,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET4",
+          "gds": [
+            84,
+            1
+          ],
+          "z_min_um": 1.425,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET5",
+          "gds": [
+            85,
+            1
+          ],
+          "z_min_um": 1.722,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "T4M2",
+          "gds": [
+            103,
+            1
+          ],
+          "z_min_um": 2.4705,
+          "thickness_um": 0.99,
+          "rsh_ohm_per_sq": 0.01688,
+          "conductivity_s_per_m": 59840107.2,
+          "min_width_silicon_um": 0.36,
+          "min_space_silicon_um": 0.36
+        },
+        {
+          "name": "RDL",
+          "gds": [
+            123,
+            1
+          ],
+          "z_min_um": 4.1355,
+          "thickness_um": 1.595,
+          "rsh_ohm_per_sq": 0.01174,
+          "conductivity_s_per_m": 53403683.8,
+          "min_width_silicon_um": 2.7,
+          "min_space_silicon_um": 1.8
+        }
+      ],
+      "vias": [
+        {
+          "name": "RV",
+          "gds": [
+            120,
+            1
+          ],
+          "lower": "T4M2",
+          "upper": "RDL",
+          "resistance_ohm": 0.08,
+          "area_um2": 7.29
+        },
+        {
+          "name": "T4V2",
+          "gds": [
+            113,
+            1
+          ],
+          "lower": "MET5",
+          "upper": "T4M2",
+          "resistance_ohm": 0.25,
+          "area_um2": 0.104976
+        },
+        {
+          "name": "VIA4",
+          "gds": [
+            94,
+            1
+          ],
+          "lower": "MET4",
+          "upper": "MET5",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA3",
+          "gds": [
+            93,
+            1
+          ],
+          "lower": "MET3",
+          "upper": "MET4",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA2",
+          "gds": [
+            92,
+            1
+          ],
+          "lower": "MET2",
+          "upper": "MET3",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA1",
+          "gds": [
+            91,
+            1
+          ],
+          "lower": "MET1",
+          "upper": "MET2",
+          "resistance_ohm": 2.0,
+          "area_um2": 0.006561
+        }
+      ]
+    },
+    "RCbest": {
+      "dielectrics": [
+        {
+          "name": "FOXA",
+          "z_min_um": 0.0,
+          "thickness_um": 0.18502,
+          "er": 4.0
+        },
+        {
+          "name": "FOXB",
+          "z_min_um": 0.18502,
+          "thickness_um": 0.165,
+          "er": 4.0
+        },
+        {
+          "name": "GOX",
+          "z_min_um": 0.35002,
+          "thickness_um": 0.00198,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP1",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP2",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "PO_SP3",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1a",
+          "z_min_um": 0.352,
+          "thickness_um": 0.0385,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1b1",
+          "z_min_um": 0.3905,
+          "thickness_um": 0.3025,
+          "er": 4.0
+        },
+        {
+          "name": "ILD1b2",
+          "z_min_um": 0.693,
+          "thickness_um": 0.011,
+          "er": 4.0
+        },
+        {
+          "name": "IMD1a",
+          "z_min_um": 0.704,
+          "thickness_um": 0.033,
+          "er": 5.0
+        },
+        {
+          "name": "IMD1b",
+          "z_min_um": 0.737,
+          "thickness_um": 0.154,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2a",
+          "z_min_um": 0.891,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD2b1",
+          "z_min_um": 0.946,
+          "thickness_um": 0.077,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2b2",
+          "z_min_um": 1.023,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3a",
+          "z_min_um": 1.254,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD3b1",
+          "z_min_um": 1.309,
+          "thickness_um": 0.077,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3b2",
+          "z_min_um": 1.386,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4a",
+          "z_min_um": 1.617,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD4b1",
+          "z_min_um": 1.672,
+          "thickness_um": 0.077,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4b2",
+          "z_min_um": 1.749,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5a",
+          "z_min_um": 1.98,
+          "thickness_um": 0.055,
+          "er": 5.0
+        },
+        {
+          "name": "IMD5b1",
+          "z_min_um": 2.035,
+          "thickness_um": 0.077,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5b2",
+          "z_min_um": 2.112,
+          "thickness_um": 0.231,
+          "er": 3.0
+        },
+        {
+          "name": "IMD7a",
+          "z_min_um": 2.343,
+          "thickness_um": 0.0825,
+          "er": 7.0
+        },
+        {
+          "name": "IMD7b2",
+          "z_min_um": 2.4255,
+          "thickness_um": 0.77,
+          "er": 4.0
+        },
+        {
+          "name": "IMD7b1",
+          "z_min_um": 3.1955,
+          "thickness_um": 0.99,
+          "er": 4.0
+        },
+        {
+          "name": "PASS1",
+          "z_min_um": 4.1855,
+          "thickness_um": 0.0825,
+          "er": 7.0
+        },
+        {
+          "name": "PASS2",
+          "z_min_um": 4.268,
+          "thickness_um": 0.44,
+          "er": 4.0
+        },
+        {
+          "name": "PASS3",
+          "z_min_um": 4.708,
+          "thickness_um": 0.0825,
+          "er": 7.0
+        },
+        {
+          "name": "PASS4",
+          "z_min_um": 4.7905,
+          "thickness_um": 0.22,
+          "er": 4.0
+        },
+        {
+          "name": "PASS5",
+          "z_min_um": 5.0105,
+          "thickness_um": 0.44,
+          "er": 4.0
+        },
+        {
+          "name": "PASS6",
+          "z_min_um": 5.4505,
+          "thickness_um": 0.66,
+          "er": 7.0
+        }
+      ],
+      "metals": [
+        {
+          "name": "MET1",
+          "gds": [
+            81,
+            1
+          ],
+          "z_min_um": 0.693,
+          "thickness_um": 0.198,
+          "rsh_ohm_per_sq": 0.0827,
+          "conductivity_s_per_m": 61070194.1,
+          "min_width_silicon_um": 0.081,
+          "min_space_silicon_um": 0.081
+        },
+        {
+          "name": "MET2",
+          "gds": [
+            82,
+            1
+          ],
+          "z_min_um": 1.023,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET3",
+          "gds": [
+            83,
+            1
+          ],
+          "z_min_um": 1.386,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET4",
+          "gds": [
+            84,
+            1
+          ],
+          "z_min_um": 1.749,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET5",
+          "gds": [
+            85,
+            1
+          ],
+          "z_min_um": 2.112,
+          "thickness_um": 0.231,
+          "rsh_ohm_per_sq": 0.0653,
+          "conductivity_s_per_m": 66294093.9,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "T4M2",
+          "gds": [
+            103,
+            1
+          ],
+          "z_min_um": 3.1955,
+          "thickness_um": 0.99,
+          "rsh_ohm_per_sq": 0.01688,
+          "conductivity_s_per_m": 59840107.2,
+          "min_width_silicon_um": 0.36,
+          "min_space_silicon_um": 0.36
+        },
+        {
+          "name": "RDL",
+          "gds": [
+            123,
+            1
+          ],
+          "z_min_um": 5.0105,
+          "thickness_um": 1.595,
+          "rsh_ohm_per_sq": 0.01174,
+          "conductivity_s_per_m": 53403683.8,
+          "min_width_silicon_um": 2.7,
+          "min_space_silicon_um": 1.8
+        }
+      ],
+      "vias": [
+        {
+          "name": "RV",
+          "gds": [
+            120,
+            1
+          ],
+          "lower": "T4M2",
+          "upper": "RDL",
+          "resistance_ohm": 0.072,
+          "area_um2": 7.29
+        },
+        {
+          "name": "T4V2",
+          "gds": [
+            113,
+            1
+          ],
+          "lower": "MET5",
+          "upper": "T4M2",
+          "resistance_ohm": 0.225,
+          "area_um2": 0.104976
+        },
+        {
+          "name": "VIA4",
+          "gds": [
+            94,
+            1
+          ],
+          "lower": "MET4",
+          "upper": "MET5",
+          "resistance_ohm": 1.8,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA3",
+          "gds": [
+            93,
+            1
+          ],
+          "lower": "MET3",
+          "upper": "MET4",
+          "resistance_ohm": 1.8,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA2",
+          "gds": [
+            92,
+            1
+          ],
+          "lower": "MET2",
+          "upper": "MET3",
+          "resistance_ohm": 1.8,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA1",
+          "gds": [
+            91,
+            1
+          ],
+          "lower": "MET1",
+          "upper": "MET2",
+          "resistance_ohm": 1.8,
+          "area_um2": 0.006561
+        }
+      ]
+    },
+    "RCworst": {
+      "dielectrics": [
+        {
+          "name": "FOXA",
+          "z_min_um": 0.0,
+          "thickness_um": 0.15138,
+          "er": 4.0
+        },
+        {
+          "name": "FOXB",
+          "z_min_um": 0.15138,
+          "thickness_um": 0.135,
+          "er": 4.0
+        },
+        {
+          "name": "GOX",
+          "z_min_um": 0.28638,
+          "thickness_um": 0.00162,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP1",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0,
+          "er": 4.0
+        },
+        {
+          "name": "PO_SP2",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "PO_SP3",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1a",
+          "z_min_um": 0.288,
+          "thickness_um": 0.0315,
+          "er": 7.0
+        },
+        {
+          "name": "ILD1b1",
+          "z_min_um": 0.3195,
+          "thickness_um": 0.2475,
+          "er": 4.0
+        },
+        {
+          "name": "ILD1b2",
+          "z_min_um": 0.567,
+          "thickness_um": 0.009,
+          "er": 4.0
+        },
+        {
+          "name": "IMD1a",
+          "z_min_um": 0.576,
+          "thickness_um": 0.027,
+          "er": 5.0
+        },
+        {
+          "name": "IMD1b",
+          "z_min_um": 0.603,
+          "thickness_um": 0.126,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2a",
+          "z_min_um": 0.729,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD2b1",
+          "z_min_um": 0.774,
+          "thickness_um": 0.063,
+          "er": 3.0
+        },
+        {
+          "name": "IMD2b2",
+          "z_min_um": 0.837,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3a",
+          "z_min_um": 1.026,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD3b1",
+          "z_min_um": 1.071,
+          "thickness_um": 0.063,
+          "er": 3.0
+        },
+        {
+          "name": "IMD3b2",
+          "z_min_um": 1.134,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4a",
+          "z_min_um": 1.323,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD4b1",
+          "z_min_um": 1.368,
+          "thickness_um": 0.063,
+          "er": 3.0
+        },
+        {
+          "name": "IMD4b2",
+          "z_min_um": 1.431,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5a",
+          "z_min_um": 1.62,
+          "thickness_um": 0.045,
+          "er": 5.0
+        },
+        {
+          "name": "IMD5b1",
+          "z_min_um": 1.665,
+          "thickness_um": 0.063,
+          "er": 3.0
+        },
+        {
+          "name": "IMD5b2",
+          "z_min_um": 1.728,
+          "thickness_um": 0.189,
+          "er": 3.0
+        },
+        {
+          "name": "IMD7a",
+          "z_min_um": 1.917,
+          "thickness_um": 0.0675,
+          "er": 7.0
+        },
+        {
+          "name": "IMD7b2",
+          "z_min_um": 1.9845,
+          "thickness_um": 0.63,
+          "er": 4.0
+        },
+        {
+          "name": "IMD7b1",
+          "z_min_um": 2.6145,
+          "thickness_um": 0.81,
+          "er": 4.0
+        },
+        {
+          "name": "PASS1",
+          "z_min_um": 3.4245,
+          "thickness_um": 0.0675,
+          "er": 7.0
+        },
+        {
+          "name": "PASS2",
+          "z_min_um": 3.492,
+          "thickness_um": 0.36,
+          "er": 4.0
+        },
+        {
+          "name": "PASS3",
+          "z_min_um": 3.852,
+          "thickness_um": 0.0675,
+          "er": 7.0
+        },
+        {
+          "name": "PASS4",
+          "z_min_um": 3.9195,
+          "thickness_um": 0.18,
+          "er": 4.0
+        },
+        {
+          "name": "PASS5",
+          "z_min_um": 4.0995,
+          "thickness_um": 0.36,
+          "er": 4.0
+        },
+        {
+          "name": "PASS6",
+          "z_min_um": 4.4595,
+          "thickness_um": 0.54,
+          "er": 7.0
+        }
+      ],
+      "metals": [
+        {
+          "name": "MET1",
+          "gds": [
+            81,
+            1
+          ],
+          "z_min_um": 0.567,
+          "thickness_um": 0.162,
+          "rsh_ohm_per_sq": 0.1417,
+          "conductivity_s_per_m": 43562734.7,
+          "min_width_silicon_um": 0.081,
+          "min_space_silicon_um": 0.081
+        },
+        {
+          "name": "MET2",
+          "gds": [
+            82,
+            1
+          ],
+          "z_min_um": 0.837,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET3",
+          "gds": [
+            83,
+            1
+          ],
+          "z_min_um": 1.134,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET4",
+          "gds": [
+            84,
+            1
+          ],
+          "z_min_um": 1.431,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "MET5",
+          "gds": [
+            85,
+            1
+          ],
+          "z_min_um": 1.728,
+          "thickness_um": 0.189,
+          "rsh_ohm_per_sq": 0.1175,
+          "conductivity_s_per_m": 45029832.3,
+          "min_width_silicon_um": 0.09,
+          "min_space_silicon_um": 0.09
+        },
+        {
+          "name": "T4M2",
+          "gds": [
+            103,
+            1
+          ],
+          "z_min_um": 2.6145,
+          "thickness_um": 0.81,
+          "rsh_ohm_per_sq": 0.03092,
+          "conductivity_s_per_m": 39927810.5,
+          "min_width_silicon_um": 0.36,
+          "min_space_silicon_um": 0.36
+        },
+        {
+          "name": "RDL",
+          "gds": [
+            123,
+            1
+          ],
+          "z_min_um": 4.0995,
+          "thickness_um": 1.305,
+          "rsh_ohm_per_sq": 0.01846,
+          "conductivity_s_per_m": 41510483.5,
+          "min_width_silicon_um": 2.7,
+          "min_space_silicon_um": 1.8
+        }
+      ],
+      "vias": [
+        {
+          "name": "RV",
+          "gds": [
+            120,
+            1
+          ],
+          "lower": "T4M2",
+          "upper": "RDL",
+          "resistance_ohm": 0.088,
+          "area_um2": 7.29
+        },
+        {
+          "name": "T4V2",
+          "gds": [
+            113,
+            1
+          ],
+          "lower": "MET5",
+          "upper": "T4M2",
+          "resistance_ohm": 0.275,
+          "area_um2": 0.104976
+        },
+        {
+          "name": "VIA4",
+          "gds": [
+            94,
+            1
+          ],
+          "lower": "MET4",
+          "upper": "MET5",
+          "resistance_ohm": 2.2,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA3",
+          "gds": [
+            93,
+            1
+          ],
+          "lower": "MET3",
+          "upper": "MET4",
+          "resistance_ohm": 2.2,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA2",
+          "gds": [
+            92,
+            1
+          ],
+          "lower": "MET2",
+          "upper": "MET3",
+          "resistance_ohm": 2.2,
+          "area_um2": 0.006561
+        },
+        {
+          "name": "VIA1",
+          "gds": [
+            91,
+            1
+          ],
+          "lower": "MET1",
+          "upper": "MET2",
+          "resistance_ohm": 2.2,
+          "area_um2": 0.006561
+        }
+      ]
+    }
+  }
+}

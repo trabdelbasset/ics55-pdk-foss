@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>ICS55 PCells and Menu Autorun</description>
+ <version>1.0</version>
+ <category>pymacros</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>true</autorun>
+ <autorun-early>false</autorun-early>
+ <shortcut/>
+ <show-in-menu>false</show-in-menu>
+ <group-name/>
+ <menu-path/>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name/>
+ <text>import os
+import sys
+import subprocess
+import tempfile
+import pya
+
+_tech_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), ".."))
+_pydir = os.path.abspath(os.path.join(_tech_dir, "..", "python"))
+if _pydir not in sys.path:
+    sys.path.insert(0, _pydir)
+import ics55_pycell_lib
+
+
+def _run_drc_deck(title, script_rel):
+    mw = pya.Application.instance().main_window()
+    view = mw.current_view()
+    if view is None or not view.active_cellview().is_valid():
+        pya.MessageBox.warning(title, "Open a layout first.", pya.MessageBox.Ok)
+        return
+    cv = view.active_cellview()
+    cell = cv.cell
+    layout = cv.layout()
+    script = os.path.join(_tech_dir, script_rel)
+    with tempfile.TemporaryDirectory() as td:
+        gds_path = os.path.join(td, "active.gds")
+        rpt_path = os.path.join(td, "report.lyrdb")
+        layout.write(gds_path)
+        subprocess.run(
+            ["klayout", "-b", "-r", script, "-rd", f"input={gds_path}", "-rd", f"top_cell={cell.name}", "-rd", f"report={rpt_path}"],
+            check=True,
+        )
+        rdb = pya.ReportDatabase(title)
+        rdb.load(rpt_path)
+        idx = view.add_rdb(rdb)
+        view.show_rdb(idx, cv.index())
+
+
+def _run_lvs():
+    mw = pya.Application.instance().main_window()
+    view = mw.current_view()
+    if view is None or not view.active_cellview().is_valid():
+        pya.MessageBox.warning("ICS55 LVS", "Open a layout first.", pya.MessageBox.Ok)
+        return
+    cv = view.active_cellview()
+    cell = cv.cell
+    layout = cv.layout()
+    script = os.path.join(_tech_dir, "lvs", "ics55.lvs")
+    sch = pya.FileDialog.ask_open_file_name("Select SPICE Schematic (Cancel for Extract Only)", "", "SPICE (*.spice *.sp *.cir *.cdl);;All (*)")
+    with tempfile.TemporaryDirectory() as td:
+        gds_path = os.path.join(td, "active.gds")
+        db_path = os.path.join(td, "ics55.lvsdb")
+        out_cir = os.path.join(os.path.dirname(cv.filename()) or td, f"{cell.name}_extracted.spice")
+        layout.write(gds_path)
+        cmd = ["klayout", "-b", "-r", script, "-rd", f"input={gds_path}", "-rd", f"top_cell={cell.name}", "-rd", f"report={db_path}", "-rd", f"output_netlist={out_cir}"]
+        if sch:
+            cmd += ["-rd", f"schematic={sch}"]
+        subprocess.run(cmd, check=True)
+        l2n = pya.LayoutVsSchematic()
+        l2n.read(db_path)
+        idx = view.add_l2ndb(l2n)
+        view.show_l2ndb(idx, cv.index())
+
+
+def _load_lyp():
+    mw = pya.Application.instance().main_window()
+    view = mw.current_view()
+    if view is not None:
+        view.load_layer_props(os.path.join(_tech_dir, "ics55.lyp"))
+
+
+def _install_menu():
+    app = pya.Application.instance()
+    if app is None:
+        return
+    mw = app.main_window()
+    if mw is None:
+        return
+    menu = mw.menu()
+    if not menu.is_valid("ics55_menu"):
+        menu.insert_menu("help_menu", "ics55_menu", "ICS55 PDK")
+    items = [
+        ("ics55_run_drc", "Run ICS55 DRC", lambda: _run_drc_deck("ICS55 DRC", os.path.join("drc", "ics55.drc"))),
+        ("ics55_run_ant", "Run ICS55 Antenna Check", lambda: _run_drc_deck("ICS55 Antenna", os.path.join("drc", "ics55_ant.drc"))),
+        ("ics55_run_lvs", "Run ICS55 LVS / Netlist Extract", _run_lvs),
+        ("ics55_load_lyp", "Load ICS55 Layer Properties", _load_lyp),
+    ]
+    global _ics55_actions
+    _ics55_actions = []
+    for key, title, fn in items:
+        if not menu.is_valid(f"ics55_menu.{key}"):
+            act = pya.Action()
+            act.title = title
+            act.on_triggered(fn)
+            menu.insert_item("ics55_menu.end", key, act)
+            _ics55_actions.append(act)
+
+
+_install_menu()
+</text>
+</klayout-macro>

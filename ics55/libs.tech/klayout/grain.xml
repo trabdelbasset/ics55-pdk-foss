@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<salt-grain>
+ <name>ics55</name>
+ <version>1.0.0</version>
+ <api-version>0.28</api-version>
+ <title>ICS55 55nm Open PDK</title>
+ <doc>ICsprout 55nm CMOS technology, layer display, 29 Python PCells, DRC, Antenna, LVS, and 2.5D BEOL viewer.</doc>
+ <author>ics55-pdk-foss</author>
+ <license>Apache-2.0</license>
+ <dependencies/>
+</salt-grain>

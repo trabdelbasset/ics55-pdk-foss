@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>Run ICS55 Antenna Check</description>
+ <version>1.0</version>
+ <category>drc</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>1</priority>
+ <shortcut/>
+ <show-in-menu>true</show-in-menu>
+ <group-name>ics55_ant</group-name>
+ <menu-path>ics55_menu&gt;end("ICS55 PDK").end</menu-path>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name/>
+ <text>import os
+import subprocess
+import tempfile
+import pya
+
+mw = pya.Application.instance().main_window()
+view = mw.current_view()
+if view is None or not view.active_cellview().is_valid():
+    pya.MessageBox.warning("ICS55 Antenna", "Open a layout first.", pya.MessageBox.Ok)
+else:
+    cv = view.active_cellview()
+    cell = cv.cell
+    layout = cv.layout()
+    ant_script = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "drc", "ics55_ant.drc"))
+    with tempfile.TemporaryDirectory() as td:
+        gds_path = os.path.join(td, "active.gds")
+        rpt_path = os.path.join(td, "ics55_ant.lyrdb")
+        layout.write(gds_path)
+        subprocess.run(
+            ["klayout", "-b", "-r", ant_script, "-rd", f"input={gds_path}", "-rd", f"top_cell={cell.name}", "-rd", f"report={rpt_path}"],
+            check=True,
+        )
+        rdb = pya.ReportDatabase("ICS55 Antenna")
+        rdb.load(rpt_path)
+        rdb_idx = view.add_rdb(rdb)
+        view.show_rdb(rdb_idx, cv.index())
+</text>
+</klayout-macro>

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.ext
+*.lyrdb
+*.lvsdb
+*.spef
+*.log
+ics55/libs.doc/doc
+ics55/libs.ref/ics55_stdcell_hvt
+ics55/libs.ref/ics55_stdcell_lvt
+ics55/libs.ref/ics55_stdcell_svt
+ics55/libs.ref/ics55_io
+ics55/libs.tech/calibre
+ics55/libs.tech/hspice
+ics55/libs.tech/spectre
+ics55/libs.tech/parasitics/techfile
+ics55/libs.tech/parasitics/techLEF

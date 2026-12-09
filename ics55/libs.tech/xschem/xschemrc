@@ -1,0 +1,5 @@
+set PDK_ROOT $env(PDK_ROOT)
+set PDK ics55
+set XSCHEM_LIBRARY_PATH ${XSCHEM_SHAREDIR}/xschem_library
+append XSCHEM_LIBRARY_PATH :$PDK_ROOT/$PDK/libs.tech/xschem
+append XSCHEM_LIBRARY_PATH :$PDK_ROOT/$PDK/libs.tech/xschem/ics55_pr
