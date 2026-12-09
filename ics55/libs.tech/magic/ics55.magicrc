@@ -9,6 +9,7 @@ drc style drc(full)
 drc off
 catch {random seed}
 ext2spice scale off
+gds warning redirect /dev/null
 cif istyle ics55
 cif ostyle gdsii
 extract style ics55_typ

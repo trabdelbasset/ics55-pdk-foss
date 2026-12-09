@@ -21,7 +21,7 @@ foreach dev $mos_devices {
         catch {permute "-circuit1 $dev" drain source}
         property "-circuit1 $dev" parallel enable
         property "-circuit1 $dev" parallel {w add}
-        property "-circuit1 $dev" parallel {l none}
+        property "-circuit1 $dev" parallel {l critical}
         property "-circuit1 $dev" tolerance {l 0.01} {w 0.01}
         property "-circuit1 $dev" delete as ad ps pd nrd nrs sa sb sd nf m mr
     }
@@ -29,7 +29,7 @@ foreach dev $mos_devices {
         catch {permute "-circuit2 $dev" drain source}
         property "-circuit2 $dev" parallel enable
         property "-circuit2 $dev" parallel {w add}
-        property "-circuit2 $dev" parallel {l none}
+        property "-circuit2 $dev" parallel {l critical}
         property "-circuit2 $dev" tolerance {l 0.01} {w 0.01}
         property "-circuit2 $dev" delete as ad ps pd nrd nrs sa sb sd nf m mr
     }

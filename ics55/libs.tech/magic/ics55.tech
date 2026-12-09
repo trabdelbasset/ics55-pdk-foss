@@ -18,11 +18,9 @@ planes
  metal5
  metal6
  metal7
- comment
 end
 
 types
- comment obs,comment
  well nwell,nw
  well pwell,pw
  active ndiff,nd
@@ -118,7 +116,6 @@ styles
  t4m2 metal6
  rv via6
  rdl metal7
- obs comment
 end
 
 compose
@@ -134,13 +131,13 @@ connect
  ntap ntap,ntc,nwell
  ptap ptap,ptc,pwell
  poly poly,pc,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet
- m1 m1,pc,ndc,pdc,ntc,ptc,m2c
- m2 m2,m2c,m3c
- m3 m3,m3c,m4c
- m4 m4,m4c,m5c
- m5 m5,m5c,t4v2
- t4m2 t4m2,t4v2,rv
- rdl rdl,rv
+ m1,pc,ndc,pdc,ntc,ptc,m2c m1,pc,ndc,pdc,ntc,ptc,m2c
+ m2,m2c,m3c m2,m2c,m3c
+ m3,m3c,m4c m3,m3c,m4c
+ m4,m4c,m5c m4,m4c,m5c
+ m5,m5c,t4v2 m5,m5c,t4v2
+ t4m2,t4v2,rv t4m2,t4v2,rv
+ rdl,rv rdl,rv
 end
 
 cifoutput
@@ -321,7 +318,7 @@ style ics55
  layer poly POLY
   and-not ACT
   and-not SAB
-  labels POLYT
+  labels POLYT port
  layer pc CT
   and POLY
  layer ndc CT
@@ -344,22 +341,22 @@ style ics55
   labels MET1T
  layer m2c VIA1
  layer m2 MET2
-  labels MET2T
+  labels MET2T port
  layer m3c VIA2
  layer m3 MET3
-  labels MET3T
+  labels MET3T port
  layer m4c VIA3
  layer m4 MET4
-  labels MET4T
+  labels MET4T port
  layer m5c VIA4
  layer m5 MET5
-  labels MET5T
+  labels MET5T port
  layer t4v2 T4V2
  layer t4m2 T4M2
-  labels T4M2T
+  labels T4M2T port
  layer rv RV
  layer rdl RDL
-  labels RDLT
+  labels RDLT port
  calma NW1 9 1
  calma ACT 2 1
  calma POLY 41 1
@@ -461,7 +458,6 @@ style ics55_typ
  planeorder metal5 6
  planeorder metal6 7
  planeorder metal7 8
- planeorder comment 9
  model cumulative
  antenna poly surface 250 none
  antenna pc,ndc,pdc,ntc,ptc surface 10 none
@@ -588,7 +584,6 @@ style ics55_cbest
  planeorder metal5 6
  planeorder metal6 7
  planeorder metal7 8
- planeorder comment 9
  model cumulative
  antenna poly surface 250 none
  antenna pc,ndc,pdc,ntc,ptc surface 10 none
@@ -715,7 +710,6 @@ style ics55_cworst
  planeorder metal5 6
  planeorder metal6 7
  planeorder metal7 8
- planeorder comment 9
  model cumulative
  antenna poly surface 250 none
  antenna pc,ndc,pdc,ntc,ptc surface 10 none
@@ -842,7 +836,6 @@ style ics55_rcbest
  planeorder metal5 6
  planeorder metal6 7
  planeorder metal7 8
- planeorder comment 9
  model cumulative
  antenna poly surface 250 none
  antenna pc,ndc,pdc,ntc,ptc surface 10 none
@@ -969,7 +962,6 @@ style ics55_rcworst
  planeorder metal5 6
  planeorder metal6 7
  planeorder metal7 8
- planeorder comment 9
  model cumulative
  antenna poly surface 250 none
  antenna pc,ndc,pdc,ntc,ptc surface 10 none
@@ -1096,7 +1088,6 @@ plot
 end
 
 lef
- masterslice obs OVERLAP NVT1 PVT1 NVT3 PVT3
  masterslice poly POLY
  masterslice ndiff ACT
  masterslice nwell NW1 PP
