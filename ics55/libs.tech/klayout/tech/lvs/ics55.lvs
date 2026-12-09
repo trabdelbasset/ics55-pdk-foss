@@ -68,6 +68,7 @@ varam   = input(193, 12)
 bjt     = input(195, 12)
 psub_mk = input(261, 12)
 momcap  = input(281, 12)
+res3t   = input(329, 12)
 hrpblk  = input(385, 12)
 
 bulk     = extent.sized(5.0.um)
@@ -75,22 +76,49 @@ pwell    = (bulk - nw)
 bpwell   = dnw - nw
 nwell    = nw - nwres
 
-res_poly_body    = poly & (polyres | hrpblk | (sab & poly))
+res_poly_body    = poly & (polyres | hrpblk)
 poly_conn        = poly - res_poly_body
-r_hrpo           = poly & (hrpblk | (hrp & sab & polyres))
-r_npo_sab        = (poly & polyres & np & sab) - r_hrpo
-r_ppo_sab        = (poly & polyres & pp & sab) - r_hrpo
-r_npo            = (poly & polyres & np) - sab - r_hrpo
-r_ppo            = (poly & polyres & pp) - sab - r_hrpo
+r_hrpo_all       = poly & (hrpblk | (hrp & sab & polyres))
+r_npo_sab_all    = (poly & polyres & np & sab) - r_hrpo_all
+r_ppo_sab_all    = (poly & polyres & pp & sab) - r_hrpo_all
+r_npo_all        = (poly & polyres & np) - sab - r_hrpo_all
+r_ppo_all        = (poly & polyres & pp) - sab - r_hrpo_all
+r_hrpo           = r_hrpo_all - res3t
+r_npo_sab        = r_npo_sab_all - res3t
+r_ppo_sab        = r_ppo_sab_all - res3t
+r_npo            = r_npo_all - res3t
+r_ppo            = r_ppo_all - res3t
+r_hrpo_3t_nw     = (r_hrpo_all & res3t) & nwell
+r_hrpo_3t_pw     = (r_hrpo_all & res3t) - nwell
+r_npo_sab_3t_nw  = (r_npo_sab_all & res3t) & nwell
+r_npo_sab_3t_pw  = (r_npo_sab_all & res3t) - nwell
+r_ppo_sab_3t_nw  = (r_ppo_sab_all & res3t) & nwell
+r_ppo_sab_3t_pw  = (r_ppo_sab_all & res3t) - nwell
+r_npo_3t_nw      = (r_npo_all & res3t) & nwell
+r_npo_3t_pw      = (r_npo_all & res3t) - nwell
+r_ppo_3t_nw      = (r_ppo_all & res3t) & nwell
+r_ppo_3t_pw      = (r_ppo_all & res3t) - nwell
 
 res_act_body     = act & actres
 act_clean        = act - res_act_body
-r_ndif_sab       = (res_act_body & np & sab) - nw
-r_pdif_sab       = (res_act_body & pp & sab) & nw
-r_ndif           = (res_act_body & np) - sab - nw
-r_pdif           = (res_act_body & pp & nw) - sab
-r_nwaa           = nw & nwres & act & sab
-r_nwsti          = (nw & nwres) - r_nwaa
+r_ndif_sab_all   = (res_act_body & np & sab) - nw
+r_pdif_sab_all   = (res_act_body & pp & sab) & nw
+r_ndif_all       = (res_act_body & np) - sab - nw
+r_pdif_all       = (res_act_body & pp & nw) - sab
+r_nwaa_all       = nw & nwres & act & sab
+r_nwsti_all      = (nw & nwres) - r_nwaa_all
+r_ndif_sab       = r_ndif_sab_all - res3t
+r_pdif_sab       = r_pdif_sab_all - res3t
+r_ndif           = r_ndif_all - res3t
+r_pdif           = r_pdif_all - res3t
+r_nwaa           = r_nwaa_all - res3t
+r_nwsti          = r_nwsti_all - res3t
+r_ndif_sab_3t    = r_ndif_sab_all & res3t
+r_pdif_sab_3t    = r_pdif_sab_all & res3t
+r_ndif_3t        = r_ndif_all & res3t
+r_pdif_3t        = r_pdif_all & res3t
+r_nwaa_3t        = r_nwaa_all & res3t
+r_nwsti_3t       = r_nwsti_all & res3t
 
 var_mark         = vara | varam
 gate_raw         = act_clean & poly_conn
@@ -275,6 +303,22 @@ extract_devices(resistor("re_ndif_sab_2t", 118.0),{ "R" => r_ndif_sab, "C" => ns
 extract_devices(resistor("re_pdif_sab_2t", 249.1),{ "R" => r_pdif_sab, "C" => psd })
 extract_devices(resistor("re_nwaa_2t", 363.0),    { "R" => r_nwaa,     "C" => nwell })
 extract_devices(resistor("re_nwsti_2t", 550.0),   { "R" => r_nwsti,    "C" => nwell })
+extract_devices(resistor_with_bulk("re_npo_3t", 11.1),      { "R" => r_npo_3t_pw,     "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_npo_3t", 11.1),      { "R" => r_npo_3t_nw,     "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_ppo_3t", 10.252),    { "R" => r_ppo_3t_pw,     "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_ppo_3t", 10.252),    { "R" => r_ppo_3t_nw,     "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_npo_sab_3t", 269.0), { "R" => r_npo_sab_3t_pw, "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_npo_sab_3t", 269.0), { "R" => r_npo_sab_3t_nw, "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_ppo_sab_3t", 725.7), { "R" => r_ppo_sab_3t_pw, "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_ppo_sab_3t", 725.7), { "R" => r_ppo_sab_3t_nw, "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_hrpo_3t", 962.13),   { "R" => r_hrpo_3t_pw,    "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_hrpo_3t", 962.13),   { "R" => r_hrpo_3t_nw,    "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_ndif_3t", 11.5),     { "R" => r_ndif_3t,       "C" => nsd,       "W" => pwell })
+extract_devices(resistor_with_bulk("re_pdif_3t", 10.22),    { "R" => r_pdif_3t,       "C" => psd,       "W" => nwell })
+extract_devices(resistor_with_bulk("re_ndif_sab_3t", 118.0),{ "R" => r_ndif_sab_3t,   "C" => nsd,       "W" => pwell })
+extract_devices(resistor_with_bulk("re_pdif_sab_3t", 249.1),{ "R" => r_pdif_sab_3t,   "C" => psd,       "W" => nwell })
+extract_devices(resistor_with_bulk("re_nwaa_3t", 363.0),    { "R" => r_nwaa_3t,       "C" => nwell,     "W" => pwell })
+extract_devices(resistor_with_bulk("re_nwsti_3t", 550.0),   { "R" => r_nwsti_3t,      "C" => nwell,     "W" => pwell })
 extract_devices(resistor("re_m1_2t", 0.1122),     { "R" => r_m1,       "C" => m1_net })
 extract_devices(resistor("re_m2_2t", 0.0914),     { "R" => r_m2,       "C" => m2_net })
 extract_devices(resistor("re_m3_2t", 0.0914),     { "R" => r_m3,       "C" => m3_net })

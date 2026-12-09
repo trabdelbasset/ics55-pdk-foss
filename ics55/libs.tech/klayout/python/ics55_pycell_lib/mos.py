@@ -9,7 +9,14 @@ class MosBase(pya.PCellDeclarationHelper):
         self.vt = vt
         self.hv = hv
         self.nat = nat
-        l_def = 0.06 if hv is None else (0.28 if hv == "2p5" else 0.50)
+        if hv is None:
+            l_def = 0.06
+        elif hv == "2p5":
+            l_def = 0.28
+        elif hv == "3p3":
+            l_def = 0.38
+        else:
+            l_def = 0.40 if is_pmos else 0.50
         if nat:
             l_def = 0.20 if hv is None else 1.00
         w_def = 0.50 if not nat else 1.00
@@ -31,7 +38,16 @@ class MosBase(pya.PCellDeclarationHelper):
             return int(round(val / dbu))
 
         w_min = 0.50 if self.nat else (0.21 if self.hv else 0.12)
-        l_min = 0.20 if (self.nat and not self.hv) else (1.00 if self.nat else (0.50 if self.hv == "3p3" else (0.28 if self.hv == "2p5" else 0.06)))
+        if self.nat:
+            l_min = 0.20 if not self.hv else 1.00
+        elif self.hv == "2p5":
+            l_min = 0.28
+        elif self.hv == "3p3":
+            l_min = 0.38
+        elif self.hv == "od3p3":
+            l_min = 0.40 if self.is_pmos else 0.50
+        else:
+            l_min = 0.06
         w = max(float(self.w), w_min)
         l = max(float(self.l), l_min)
         nf = max(int(self.nf), 1)
@@ -113,6 +129,10 @@ class MosBase(pya.PCellDeclarationHelper):
         if self.hv == "2p5":
             hm = 0.35
             cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))
+        elif self.hv == "od3p3":
+            hm = 0.35
+            cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))
+            cell.shapes(ly.layer(154, 12)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))
         elif self.hv == "3p3":
             hm = 0.35
             cell.shapes(ly.layer(28, 1)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))

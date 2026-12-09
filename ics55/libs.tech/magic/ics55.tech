@@ -36,6 +36,8 @@ types
  active phvtfet,phvt
  active n25fet,n25
  active p25fet,p25
+ active n33fet,n33
+ active p33fet,p33
  active npolyres,npo_r
  active ppolyres,ppo_r
  active hrpolyres,hrpo_r
@@ -93,6 +95,8 @@ styles
  phvtfet ptransistor
  n25fet ntransistor
  p25fet ptransistor
+ n33fet ntransistor
+ p33fet ptransistor
  npolyres poly_resist
  ppolyres poly_resist
  hrpolyres poly_resist
@@ -130,7 +134,7 @@ connect
  pdiff pdiff,pdc,pdiode
  ntap ntap,ntc,nwell
  ptap ptap,ptc,pwell
- poly poly,pc,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet
+ poly poly,pc,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,n33fet,p33fet
  m1,pc,ndc,pdc,ntc,ptc,m2c m1,pc,ndc,pdc,ntc,ptc,m2c
  m2,m2c,m3c m2,m2c,m3c
  m3,m3c,m4c m3,m3c,m4c
@@ -147,16 +151,16 @@ style gdsii
  gridlimit 1
  layer NW1 nwell
   calma 9 1
- layer ACT ndiff,pdiff,ntap,ptap,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,ndiode,pdiode,ndc,pdc,ntc,ptc
+ layer ACT ndiff,pdiff,ntap,ptap,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,n33fet,p33fet,ndiode,pdiode,ndc,pdc,ntc,ptc
   calma 2 1
- layer POLY poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,npolyres,ppolyres,hrpolyres,pc
+ layer POLY poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,n33fet,p33fet,npolyres,ppolyres,hrpolyres,pc
   calma 41 1
  layer POLYres npolyres,ppolyres,hrpolyres
   calma 41 4
- layer NP ndiff,ntap,nfet,nlvtfet,nhvtfet,n25fet,npolyres,ndiode,ndc,ntc
+ layer NP ndiff,ntap,nfet,nlvtfet,nhvtfet,n25fet,n33fet,npolyres,ndiode,ndc,ntc
   grow 180
   calma 52 1
- layer PP pdiff,ptap,pfet,plvtfet,phvtfet,p25fet,ppolyres,pdiode,pdc,ptc
+ layer PP pdiff,ptap,pfet,plvtfet,phvtfet,p25fet,p33fet,ppolyres,pdiode,pdc,ptc
   grow 180
   calma 53 1
  layer NVT1 nlvtfet
@@ -174,6 +178,9 @@ style gdsii
  layer DGOX n25fet,p25fet
   grow 320
   calma 27 1
+ layer TGOX n33fet,p33fet
+  grow 320
+  calma 28 1
  layer SAB npolyres,ppolyres,hrpolyres
   grow 200
   calma 71 1
@@ -283,6 +290,18 @@ style ics55
   and POLY
   and DGOX
   and-not TGOX
+ layer n33fet ACT
+  and NP
+  and-not NW1
+  and POLY
+  and TGOX
+  and-not DGOX
+ layer p33fet ACT
+  and PP
+  and NW1
+  and POLY
+  and TGOX
+  and-not DGOX
  layer nfet ACT
   and NP
   and-not NW1
@@ -404,23 +423,23 @@ drc
  scalefactor 1
  width nwell 47 "NW width < 0.47um"
  spacing nwell nwell 47 touching_ok "NW space < 0.47um"
- width *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet 8 "ACT width < 0.08um"
- width *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet 8 "ACT width < 0.08um"
- spacing *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet 11 touching_ok "ACT space < 0.11um"
- spacing *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet 11 touching_ok "ACT space < 0.11um"
- width *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,npolyres,ppolyres,hrpolyres 6 "POLY width < 0.06um"
- spacing *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet 12 touching_ok "POLY space < 0.12um"
- spacing *poly *ndiff 5 corner_ok nfet,nlvtfet,nhvtfet,n25fet "POLY to ACT space < 0.05um"
- spacing *poly *pdiff 5 corner_ok pfet,plvtfet,phvtfet,p25fet "POLY to ACT space < 0.05um"
- overhang *poly nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet 14 "POLY endcap < 0.14um"
- overhang *ndiff nfet,nlvtfet,nhvtfet,n25fet 11 "ACT extension beyond gate < 0.11um"
- overhang *pdiff pfet,plvtfet,phvtfet,p25fet 11 "ACT extension beyond gate < 0.11um"
- spacing ndc nfet,nlvtfet,nhvtfet,n25fet 5 touching_illegal "CT on AA to gate < 0.055um"
- spacing pdc pfet,plvtfet,phvtfet,p25fet 5 touching_illegal "CT on AA to gate < 0.055um"
+ width *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet,n33fet 8 "ACT width < 0.08um"
+ width *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet,p33fet 8 "ACT width < 0.08um"
+ spacing *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet,n33fet *ndiff,*ntap,ndiode,nfet,nlvtfet,nhvtfet,n25fet,n33fet 11 touching_ok "ACT space < 0.11um"
+ spacing *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet,p33fet *pdiff,*ptap,pdiode,pfet,plvtfet,phvtfet,p25fet,p33fet 11 touching_ok "ACT space < 0.11um"
+ width *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,n33fet,p33fet,npolyres,ppolyres,hrpolyres 6 "POLY width < 0.06um"
+ spacing *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,n33fet,p33fet *poly,nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,n33fet,p33fet 12 touching_ok "POLY space < 0.12um"
+ spacing *poly *ndiff 5 corner_ok nfet,nlvtfet,nhvtfet,n25fet,n33fet "POLY to ACT space < 0.05um"
+ spacing *poly *pdiff 5 corner_ok pfet,plvtfet,phvtfet,p25fet,p33fet "POLY to ACT space < 0.05um"
+ overhang *poly nfet,pfet,nlvtfet,plvtfet,nhvtfet,phvtfet,n25fet,p25fet,n33fet,p33fet 14 "POLY endcap < 0.14um"
+ overhang *ndiff nfet,nlvtfet,nhvtfet,n25fet,n33fet 11 "ACT extension beyond gate < 0.11um"
+ overhang *pdiff pfet,plvtfet,phvtfet,p25fet,p33fet 11 "ACT extension beyond gate < 0.11um"
+ spacing ndc nfet,nlvtfet,nhvtfet,n25fet,n33fet 5 touching_illegal "CT on AA to gate < 0.055um"
+ spacing pdc pfet,plvtfet,phvtfet,p25fet,p33fet 5 touching_illegal "CT on AA to gate < 0.055um"
  spacing pc *ndiff,*pdiff 6 touching_illegal "CT on POLY to AA < 0.065um"
- surround *pdiff,pfet,plvtfet,phvtfet,p25fet nwell 15 absence_illegal "NW enclosure of P+AA < 0.15um"
+ surround *pdiff,pfet,plvtfet,phvtfet,p25fet,p33fet nwell 15 absence_illegal "NW enclosure of P+AA < 0.15um"
  surround *ntap nwell 15 absence_illegal "NW enclosure of N+tap < 0.15um"
- spacing nwell *ndiff,nfet,nlvtfet,nhvtfet,n25fet 15 touching_illegal "NW to N+AA space < 0.15um"
+ spacing nwell *ndiff,nfet,nlvtfet,nhvtfet,n25fet,n33fet 15 touching_illegal "NW to N+AA space < 0.15um"
  width *m1 9 "MET1 width < 0.09um"
  spacing *m1 *m1 9 touching_ok "MET1 space < 0.09um"
  area *m1 420 9 "MET1 area < 0.042um2"
@@ -564,6 +583,8 @@ style ics55_typ
  device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
  device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
  device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device mosfet nm3p3_lp n33fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm3p3_lp p33fet *pdiff *pdiff nwell VDD
  device resistor re_npo_sab_2t npolyres poly
  device resistor re_ppo_sab_2t ppolyres poly
  device resistor re_hrpo_2t hrpolyres poly
@@ -690,6 +711,8 @@ style ics55_cbest
  device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
  device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
  device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device mosfet nm3p3_lp n33fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm3p3_lp p33fet *pdiff *pdiff nwell VDD
  device resistor re_npo_sab_2t npolyres poly
  device resistor re_ppo_sab_2t ppolyres poly
  device resistor re_hrpo_2t hrpolyres poly
@@ -816,6 +839,8 @@ style ics55_cworst
  device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
  device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
  device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device mosfet nm3p3_lp n33fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm3p3_lp p33fet *pdiff *pdiff nwell VDD
  device resistor re_npo_sab_2t npolyres poly
  device resistor re_ppo_sab_2t ppolyres poly
  device resistor re_hrpo_2t hrpolyres poly
@@ -942,6 +967,8 @@ style ics55_rcbest
  device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
  device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
  device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device mosfet nm3p3_lp n33fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm3p3_lp p33fet *pdiff *pdiff nwell VDD
  device resistor re_npo_sab_2t npolyres poly
  device resistor re_ppo_sab_2t ppolyres poly
  device resistor re_hrpo_2t hrpolyres poly
@@ -1068,6 +1095,8 @@ style ics55_rcworst
  device mosfet pm1p2_hvt_lp phvtfet *pdiff *pdiff nwell VDD
  device mosfet nm2p5_lp n25fet *ndiff *ndiff pwell,ptap,space/w VSS
  device mosfet pm2p5_lp p25fet *pdiff *pdiff nwell VDD
+ device mosfet nm3p3_lp n33fet *ndiff *ndiff pwell,ptap,space/w VSS
+ device mosfet pm3p3_lp p33fet *pdiff *pdiff nwell VDD
  device resistor re_npo_sab_2t npolyres poly
  device resistor re_ppo_sab_2t ppolyres poly
  device resistor re_hrpo_2t hrpolyres poly

@@ -200,7 +200,9 @@ class Diode(pya.PCellDeclarationHelper):
         cell.shapes(l_dio).insert(pya.Box(u(-0.10), u(-0.10), u(w + 0.10), u(l + 0.10)))
         if self.is_pp:
             cell.shapes(l_nw).insert(pya.Box(u(-0.24), u(-0.24), u(w + 0.24), u(l + 0.24)))
-        if self.hv:
+        if self.hv == "3p3":
+            cell.shapes(ly.layer(28, 1)).insert(pya.Box(u(-0.32), u(-0.32), u(w + 0.32), u(l + 0.32)))
+        elif self.hv:
             cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-0.32), u(-0.32), u(w + 0.32), u(l + 0.32)))
 
         ct_s = 0.09
@@ -337,7 +339,9 @@ class Varactor(pya.PCellDeclarationHelper):
         cell.shapes(l_nw).insert(pya.Box(u(-0.30), u(-0.30), u(total_x + 0.30), u(w + 0.30)))
         cell.shapes(l_var).insert(pya.Box(u(-0.15), u(-0.15), u(total_x + 0.15), u(w + 0.15)))
         cell.shapes(l_varm).insert(pya.Box(u(-0.15), u(-0.15), u(total_x + 0.15), u(w + 0.15)))
-        if self.hv:
+        if self.hv == "3p3":
+            cell.shapes(ly.layer(28, 1)).insert(pya.Box(u(-0.35), u(-0.35), u(total_x + 0.35), u(w + 0.35)))
+        elif self.hv:
             cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-0.35), u(-0.35), u(total_x + 0.35), u(w + 0.35)))
 
         x = sd_ext
