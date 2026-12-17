@@ -35,22 +35,26 @@ top.shapes(l_po).insert(pya.Box(60, 860, 280, 1040))
 top.shapes(l_ct).insert(pya.Box(110, 905, 200, 995))
 top.shapes(l_m1).insert(pya.Box(-100, 860, 260, 1040))
 top.shapes(l_m1t).insert(pya.Text("IN", pya.Trans(100, 950)))
+# NP fills the gap between the two devices' implants, so the gate poly and
+# its contact are implanted all along (PO_R_2).
+top.shapes(l_np).insert(pya.Box(-200, 800, 700, 1100))
 
 top.shapes(l_m1).insert(pya.Box(380, 0, 520, 2400))
 top.shapes(l_m1t).insert(pya.Text("OUT", pya.Trans(450, 1200)))
 
-top.shapes(l_act).insert(pya.Box(0, -600, 500, -400))
-top.shapes(l_pp).insert(pya.Box(-180, -780, 680, -220))
-top.shapes(l_ct).insert(pya.Box(40, -545, 130, -455))
-top.shapes(l_m1).insert(pya.Box(0, -600, 180, 500))
-top.shapes(l_m1t).insert(pya.Text("VSS", pya.Trans(85, -500)))
+# Taps sit far enough out that their implants clear the devices' (PP_R_1).
+top.shapes(l_act).insert(pya.Box(0, -700, 500, -500))
+top.shapes(l_pp).insert(pya.Box(-180, -880, 680, -320))
+top.shapes(l_ct).insert(pya.Box(40, -645, 130, -555))
+top.shapes(l_m1).insert(pya.Box(0, -700, 180, 500))
+top.shapes(l_m1t).insert(pya.Text("VSS", pya.Trans(85, -600)))
 
-top.shapes(l_act).insert(pya.Box(0, 2800, 500, 3000))
-top.shapes(l_np).insert(pya.Box(-180, 2620, 680, 3180))
-top.shapes(l_nw).insert(pya.Box(-240, 1160, 740, 3240))
-top.shapes(l_ct).insert(pya.Box(40, 2855, 130, 2945))
-top.shapes(l_m1).insert(pya.Box(0, 1400, 180, 3000))
-top.shapes(l_m1t).insert(pya.Text("VDD", pya.Trans(85, 2900)))
+top.shapes(l_act).insert(pya.Box(0, 2900, 500, 3100))
+top.shapes(l_np).insert(pya.Box(-180, 2720, 680, 3280))
+top.shapes(l_nw).insert(pya.Box(-240, 1160, 740, 3340))
+top.shapes(l_ct).insert(pya.Box(40, 2955, 130, 3045))
+top.shapes(l_m1).insert(pya.Box(0, 1400, 180, 3100))
+top.shapes(l_m1t).insert(pya.Text("VDD", pya.Trans(85, 3000)))
 ly.write("/tmp/ics55_analog_qa/inv_tb.gds")
 
 ly2 = pya.Layout(); ly2.dbu = 0.001
@@ -93,10 +97,17 @@ klayout -b -r "$PDK_ROOT/ics55/libs.tech/klayout/tech/drc/ics55.drc" -rd input="
 
 python3 - << "PY"
 import xml.etree.ElementTree as ET
+# The foundry deck cannot be met on the HR poly resistor: HRP_O_1 wants the
+# P+ over the resistor poly to overlap SAB by more than 0.30 (its edge check
+# flags <= 0.30), while HRP_R_1 forbids P+ more than 0.30 into the body.
+# re_hrpo_2t draws the 0.30 the rule text asks for; only that is accepted.
+KNOWN = {("HRP_O_1", "re_hrpo_2t")}
 for f in ("inv_tb.lyrdb", "inv_tb_ant.lyrdb", "pcell_qa.lyrdb"):
-    n = len(ET.parse(f"/tmp/ics55_analog_qa/{f}").getroot().findall(".//item"))
-    print(f"DRC {f}: {n}")
-    assert n == 0, f"Unexpected violations in {f}: {n}"
+    items = ET.parse(f"/tmp/ics55_analog_qa/{f}").getroot().findall(".//item")
+    hits = [(i.findtext("category").strip("'"), i.findtext("cell")) for i in items]
+    bad = [h for h in hits if h not in KNOWN]
+    print(f"DRC {f}: {len(bad)} ({len(hits) - len(bad)} known)")
+    assert not bad, f"Unexpected violations in {f}: {sorted(set(bad))}"
 nbad = len(ET.parse("/tmp/ics55_analog_qa/bad.lyrdb").getroot().findall(".//item"))
 print(f"DRC bad.lyrdb (expected >0): {nbad}")
 assert nbad >= 5

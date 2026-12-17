@@ -1,6 +1,37 @@
 import klayout.db as pya
 
 
+def contact_ring(cell, u, x0, y0, x1, y1, rw, imp_layer, imp_enc=0.14):
+    """A tap ring of active, M1 and implant, contacted all round.
+
+    Contacts sit on the ring's centre line, 0.09 wide at a 0.23 pitch, so a
+    contact never has more than two close neighbours.
+    """
+    ly = cell.layout()
+    l_act, l_ct, l_m1 = ly.layer(2, 1), ly.layer(72, 1), ly.layer(81, 1)
+    sides = [(x0, y0, x1, y0 + rw), (x0, y1 - rw, x1, y1), (x0, y0, x0 + rw, y1), (x1 - rw, y0, x1, y1)]
+    for rx0, ry0, rx1, ry1 in sides:
+        cell.shapes(l_act).insert(pya.Box(u(rx0), u(ry0), u(rx1), u(ry1)))
+        cell.shapes(l_m1).insert(pya.Box(u(rx0), u(ry0), u(rx1), u(ry1)))
+        cell.shapes(imp_layer).insert(
+            pya.Box(u(rx0 - imp_enc), u(ry0 - imp_enc), u(rx1 + imp_enc), u(ry1 + imp_enc)))
+    h, pitch = 0.045, 0.23
+
+    def ct(cx, cy):
+        cell.shapes(l_ct).insert(pya.Box(u(cx - h), u(cy - h), u(cx + h), u(cy + h)))
+
+    cx, cy0, cy1 = x0 + 0.5 * rw, y0 + 0.5 * rw, y1 - 0.5 * rw
+    while cx <= x1 - 0.5 * rw + 1e-9:
+        ct(cx, cy0)
+        ct(cx, cy1)
+        cx += pitch
+    cy = cy0 + pitch
+    while cy <= cy1 - pitch + 1e-9:
+        ct(x0 + 0.5 * rw, cy)
+        ct(x1 - 0.5 * rw, cy)
+        cy += pitch
+
+
 class PolyRes(pya.PCellDeclarationHelper):
     def __init__(self, device_name="re_npo_sab_2t", ptype=False, hrp=False, rsh=269.0):
         super().__init__()
@@ -25,7 +56,7 @@ class PolyRes(pya.PCellDeclarationHelper):
 
         w = max(float(self.w), 2.0 if self.hrp else 0.42)
         l = max(float(self.l), 2.0 if self.hrp else 0.42)
-        sab_to_ct = 0.24
+        sab_to_ct = 0.21  # POLYres_S_2: exactly 0.21
         ct_s = 0.09
         ct_sp = 0.13
         po_enc_ct = 0.08
@@ -40,12 +71,18 @@ class PolyRes(pya.PCellDeclarationHelper):
         l_imp = ly.layer(53, 1) if self.ptype else ly.layer(52, 1)
 
         cell.shapes(l_po).insert(pya.Box(u(-head), u(0), u(l + head), u(w)))
-        cell.shapes(l_pores).insert(pya.Box(u(0), u(-0.22), u(l), u(w + 0.22)))
         cell.shapes(l_sab).insert(pya.Box(u(0), u(-sab_ov), u(l), u(w + sab_ov)))
         if self.hrp:
+            # HR poly: HPR marks the body and lines up with SAB (HRP_R_2); P+
+            # covers the heads and overlaps SAB by 0.3 (HRP_O_1, HRP_R_1).
+            pp_ov = 0.30
+            l_pp = ly.layer(53, 1)
             cell.shapes(ly.layer(54, 1)).insert(pya.Box(u(-0.22), u(-0.22), u(l + 0.22), u(w + 0.22)))
-            cell.shapes(ly.layer(385, 12)).insert(pya.Box(u(0), u(-0.22), u(l), u(w + 0.22)))
+            cell.shapes(ly.layer(385, 12)).insert(pya.Box(u(0), u(-sab_ov), u(l), u(w + sab_ov)))
+            cell.shapes(l_pp).insert(pya.Box(u(-head - 0.18), u(-0.20), u(pp_ov), u(w + 0.20)))
+            cell.shapes(l_pp).insert(pya.Box(u(l - pp_ov), u(-0.20), u(l + head + 0.18), u(w + 0.20)))
         else:
+            cell.shapes(l_pores).insert(pya.Box(u(0), u(-0.22), u(l), u(w + 0.22)))
             cell.shapes(l_imp).insert(pya.Box(u(-head - 0.18), u(-0.20), u(l + head + 0.18), u(w + 0.20)))
 
         n_ct = max(1, int((w - 2.0 * po_enc_ct + ct_sp) / (ct_s + ct_sp)))
@@ -81,7 +118,7 @@ class DiffRes(pya.PCellDeclarationHelper):
 
         w = max(float(self.w), 0.42)
         l = max(float(self.l), 0.42)
-        sab_to_ct = 0.24
+        sab_to_ct = 0.21  # AAres_S_2: exactly 0.21
         ct_s = 0.09
         ct_sp = 0.13
         enc = 0.06
@@ -199,14 +236,18 @@ class Diode(pya.PCellDeclarationHelper):
         cell.shapes(l_imp).insert(pya.Box(u(-0.18), u(-0.18), u(w + 0.18), u(l + 0.18)))
         cell.shapes(l_dio).insert(pya.Box(u(-0.10), u(-0.10), u(w + 0.10), u(l + 0.10)))
         if self.is_pp:
-            cell.shapes(l_nw).insert(pya.Box(u(-0.24), u(-0.24), u(w + 0.24), u(l + 0.24)))
+            # N+ well tap ring around the anode, so the well is not floating (NW1_R_1).
+            t_sp, t_w = 0.50, 0.24  # MET1_S_3: 0.5 from a wide anode M1
+            tx0, ty0, tx1, ty1 = -t_sp - t_w, -t_sp - t_w, w + t_sp + t_w, l + t_sp + t_w
+            contact_ring(cell, u, tx0, ty0, tx1, ty1, t_w, ly.layer(52, 1))
+            cell.shapes(l_nw).insert(pya.Box(u(tx0 - 0.24), u(ty0 - 0.24), u(tx1 + 0.24), u(ty1 + 0.24)))
         if self.hv == "3p3":
             cell.shapes(ly.layer(28, 1)).insert(pya.Box(u(-0.32), u(-0.32), u(w + 0.32), u(l + 0.32)))
         elif self.hv:
             cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-0.32), u(-0.32), u(w + 0.32), u(l + 0.32)))
 
         ct_s = 0.09
-        ct_sp = 0.13
+        ct_sp = 0.14  # CT_S_1a: 0.14 between contacts with 3 or more close neighbours
         enc = 0.06
         nx = max(1, int((w - 2.0 * enc + ct_sp) / (ct_s + ct_sp)))
         ny = max(1, int((l - 2.0 * enc + ct_sp) / (ct_s + ct_sp)))
@@ -264,34 +305,23 @@ class Bjt(pya.PCellDeclarationHelper):
                 cy = o + iy * (ct_s + ct_sp)
                 cell.shapes(l_ct).insert(pya.Box(u(cx), u(cy), u(cx + ct_s), u(cy + ct_s)))
 
-        b_sp = 0.45
+        b_sp = 0.55  # MET1_S_3: 0.5 from the wide emitter M1
         b_w = 0.30
         bx0, by0, bx1, by1 = -b_sp - b_w, -b_sp - b_w, s + b_sp + b_w, s + b_sp + b_w
-        for rx0, ry0, rx1, ry1 in [
-            (bx0, by0, bx1, by0 + b_w),
-            (bx0, by1 - b_w, bx1, by1),
-            (bx0, by0, bx0 + b_w, by1),
-            (bx1 - b_w, by0, bx1, by1),
-        ]:
-            cell.shapes(l_act).insert(pya.Box(u(rx0), u(ry0), u(rx1), u(ry1)))
-            cell.shapes(l_b_imp).insert(pya.Box(u(rx0 - 0.14), u(ry0 - 0.14), u(rx1 + 0.14), u(ry1 + 0.14)))
-            cell.shapes(l_m1).insert(pya.Box(u(rx0), u(ry0), u(rx1), u(ry1)))
+        contact_ring(cell, u, bx0, by0, bx1, by1, b_w, l_b_imp)
 
         if self.is_npn:
-            cell.shapes(l_dnw).insert(pya.Box(u(bx0 - 1.0), u(by0 - 1.0), u(bx1 + 1.0), u(by1 + 1.0)))
-            cx0, cy0, cx1, cy1 = bx0 - 1.2, by0 - 1.2, bx1 + 1.2, by1 + 1.2
+            # DNW 1.0 outside the base ring; the collector NW ring reaches 1.0
+            # outside the DNW edge (DNW_EN_1) and overlaps it by 0.5 (DNW_O_1).
+            e = 1.0
+            dx0, dy0, dx1, dy1 = bx0 - e, by0 - e, bx1 + e, by1 + e
+            cell.shapes(l_dnw).insert(pya.Box(u(dx0), u(dy0), u(dx1), u(dy1)))
+            nw_out, nw_in = 1.0, 0.5
+            nw_ring = pya.Region(pya.Box(u(dx0 - nw_out), u(dy0 - nw_out), u(dx1 + nw_out), u(dy1 + nw_out)))
+            nw_ring -= pya.Region(pya.Box(u(dx0 + nw_in), u(dy0 + nw_in), u(dx1 - nw_in), u(dy1 - nw_in)))
+            cell.shapes(l_nw).insert(nw_ring)
             cw = 0.30
-            for rx0, ry0, rx1, ry1 in [
-                (cx0, cy0, cx1, cy0 + cw),
-                (cx0, cy1 - cw, cx1, cy1),
-                (cx0, cy0, cx0 + cw, cy1),
-                (cx1 - cw, cy0, cx1, cy1),
-            ]:
-                cell.shapes(l_nw).insert(pya.Box(u(rx0 - 0.18), u(ry0 - 0.18), u(rx1 + 0.18), u(ry1 + 0.18)))
-                cell.shapes(l_act).insert(pya.Box(u(rx0), u(ry0), u(rx1), u(ry1)))
-                cell.shapes(l_np).insert(pya.Box(u(rx0 - 0.14), u(ry0 - 0.14), u(rx1 + 0.14), u(ry1 + 0.14)))
-                cell.shapes(l_m1).insert(pya.Box(u(rx0), u(ry0), u(rx1), u(ry1)))
-                cell.shapes(l_ct).insert(pya.Box(u(rx0 + 0.10), u(ry0 + 0.10), u(rx0 + 0.19), u(ry0 + 0.19)))
+            contact_ring(cell, u, dx0 - 0.45, dy0 - 0.45, dx1 + 0.45, dy1 + 0.45, cw, l_np)
         else:
             cell.shapes(l_nw).insert(pya.Box(u(bx0 - 0.25), u(by0 - 0.25), u(bx1 + 0.25), u(by1 + 0.25)))
         cell.shapes(l_bjt).insert(pya.Box(u(bx0 - 0.35), u(by0 - 0.35), u(bx1 + 0.35), u(by1 + 0.35)))
@@ -335,14 +365,17 @@ class Varactor(pya.PCellDeclarationHelper):
         l_varm = ly.layer(193, 12)
 
         cell.shapes(l_act).insert(pya.Box(u(0), u(0), u(total_x), u(w)))
-        cell.shapes(l_np).insert(pya.Box(u(-0.20), u(-0.20), u(total_x + 0.20), u(w + 0.20)))
-        cell.shapes(l_nw).insert(pya.Box(u(-0.30), u(-0.30), u(total_x + 0.30), u(w + 0.30)))
+        np_y = endcap + 0.15  # NP_EN_3
+        cell.shapes(l_np).insert(pya.Box(u(-0.20), u(-np_y), u(total_x + 0.20), u(w + np_y)))
+        cell.shapes(l_nw).insert(pya.Box(u(-0.30), u(-np_y - 0.10), u(total_x + 0.30), u(w + np_y + 0.10)))
         cell.shapes(l_var).insert(pya.Box(u(-0.15), u(-0.15), u(total_x + 0.15), u(w + 0.15)))
         cell.shapes(l_varm).insert(pya.Box(u(-0.15), u(-0.15), u(total_x + 0.15), u(w + 0.15)))
+        # DG/TG coincide with the NW box (DG_EX_1/2, TG_EX_1/2 allow 0 extension).
+        hv_box = pya.Box(u(-0.30), u(-np_y - 0.10), u(total_x + 0.30), u(w + np_y + 0.10))
         if self.hv == "3p3":
-            cell.shapes(ly.layer(28, 1)).insert(pya.Box(u(-0.35), u(-0.35), u(total_x + 0.35), u(w + 0.35)))
+            cell.shapes(ly.layer(28, 1)).insert(hv_box)
         elif self.hv:
-            cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-0.35), u(-0.35), u(total_x + 0.35), u(w + 0.35)))
+            cell.shapes(ly.layer(27, 1)).insert(hv_box)
 
         x = sd_ext
         for i in range(nf):

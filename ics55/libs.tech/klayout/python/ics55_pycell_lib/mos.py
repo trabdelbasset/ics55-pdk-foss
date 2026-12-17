@@ -56,7 +56,7 @@ class MosBase(pya.PCellDeclarationHelper):
         ct_sp = 0.13
         g_to_ct = 0.10 if self.hv else 0.065
         aa_enc_ct = 0.04
-        endcap = 0.15
+        endcap = 0.32 if self.nat else 0.15  # PSUB_EX_1: native gate extension
         sd_ext = max(g_to_ct + ct_s + aa_enc_ct, 0.22)
         sd_mid = max(2.0 * g_to_ct + ct_s, 0.24)
         m1_enc_ct = 0.04
@@ -98,17 +98,22 @@ class MosBase(pya.PCellDeclarationHelper):
                 x += sd_mid
         draw_ct_col(total_w_x - aa_enc_ct - 0.5 * ct_s)
 
+        # NP/PP enclose every poly by 0.15 (NP_EN_3, PP_EN_3), the poly ends
+        # included, and the active by 0.20.
+        po_imp_enc = 0.15
+        imp_x = 0.20
         if self.dummy:
             d_sp = max(0.14, g_to_ct + ct_s + aa_enc_ct + 0.08)
             cell.shapes(l_poly).insert(pya.Box(u(-d_sp - l), u(-endcap), u(-d_sp), u(w + endcap)))
             cell.shapes(l_poly).insert(pya.Box(u(total_w_x + d_sp), u(-endcap), u(total_w_x + d_sp + l), u(w + endcap)))
+            imp_x = max(imp_x, d_sp + l + po_imp_enc)
 
-        imp_m = 0.20
+        imp_y = max(0.20, endcap + po_imp_enc)
         l_imp = l_pp if self.is_pmos else l_np
-        cell.shapes(l_imp).insert(pya.Box(u(-imp_m), u(-imp_m), u(total_w_x + imp_m), u(w + imp_m)))
+        cell.shapes(l_imp).insert(pya.Box(u(-imp_x), u(-imp_y), u(total_w_x + imp_x), u(w + imp_y)))
 
+        nw_m = 0.24 if not self.hv else 0.36
         if self.is_pmos:
-            nw_m = 0.24 if not self.hv else 0.36
             cell.shapes(l_nw).insert(pya.Box(u(-nw_m), u(-nw_m), u(total_w_x + nw_m), u(w + nw_m)))
 
         vt_layer_map = {
@@ -123,22 +128,23 @@ class MosBase(pya.PCellDeclarationHelper):
             cell.shapes(ly.layer(gl, gd)).insert(pya.Box(u(-vm), u(-vm), u(total_w_x + vm), u(w + vm)))
 
         if self.nat:
-            pm = 0.30
+            pm = 0.285  # PSUB_EN_1: PSUB is the native AA grown by exactly 0.285
             cell.shapes(ly.layer(261, 12)).insert(pya.Box(u(-pm), u(-pm), u(total_w_x + pm), u(w + pm)))
 
+        # DG/TG and NW either coincide or clear each other by 0.47 (DG_EX_1,
+        # TG_EX_1): without a guard ring the PMOS well uses the same box.
+        hm = nw_m if self.is_pmos and not self.guard_ring else 0.35
         if self.hv == "2p5":
-            hm = 0.35
             cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))
         elif self.hv == "od3p3":
-            hm = 0.35
             cell.shapes(ly.layer(27, 1)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))
             cell.shapes(ly.layer(154, 12)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))
         elif self.hv == "3p3":
-            hm = 0.35
             cell.shapes(ly.layer(28, 1)).insert(pya.Box(u(-hm), u(-hm), u(total_w_x + hm), u(w + hm)))
 
         if self.guard_ring:
-            gr_sp = 0.50
+            # The tap implant (0.14 past the ring) must clear the device implant.
+            gr_sp = max(0.50, imp_x + 0.14, imp_y + 0.14)
             gr_w = 0.24
             gx0 = -gr_sp - gr_w
             gy0 = -gr_sp - gr_w
@@ -164,7 +170,7 @@ class MosBase(pya.PCellDeclarationHelper):
                 cell.shapes(l_ct).insert(pya.Box(u(cx - 0.045), u(gy1 - 0.5 * gr_w - 0.045), u(cx + 0.045), u(gy1 - 0.5 * gr_w + 0.045)))
                 cx += step
             cy = gy0 + 0.5 * gr_w + step
-            while cy < gy1 - 0.5 * gr_w - 0.5 * step:
+            while cy <= gy1 - 0.5 * gr_w - step + 1e-9:  # CT_S_1 to the corner row
                 cell.shapes(l_ct).insert(pya.Box(u(gx0 + 0.5 * gr_w - 0.045), u(cy - 0.045), u(gx0 + 0.5 * gr_w + 0.045), u(cy + 0.045)))
                 cell.shapes(l_ct).insert(pya.Box(u(gx1 - 0.5 * gr_w - 0.045), u(cy - 0.045), u(gx1 - 0.5 * gr_w + 0.045), u(cy + 0.045)))
                 cy += step
