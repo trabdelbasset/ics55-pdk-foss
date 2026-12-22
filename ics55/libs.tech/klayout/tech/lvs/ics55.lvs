@@ -1,5 +1,11 @@
 if $input
-  source($input, $top_cell)
+  if $topcell
+    source($input, $topcell)
+  elsif $top_cell
+    source($input, $top_cell)
+  else
+    source($input)
+  end
 end
 if $report
   report_lvs($report)
@@ -370,10 +376,41 @@ extract_devices(capacitor("var2p5_npd_nw_lp", 2.8e-15), { "P1" => var_2p5,  "tA"
 extract_devices(capacitor("var3p3_npd_nw_lp", 2.2e-15), { "P1" => var_3p3,  "tA" => poly_conn, "P2" => nwell })
 
 netlist
-if $output_netlist
-  target_netlist($output_netlist, write_spice, "ics55")
+out_netlist = $target_netlist || $output_netlist
+if out_netlist
+  target_netlist(out_netlist, write_spice, "ics55")
 end
 if $schematic
+  # -rd blackbox_cells=A,B,...: compare these circuits by their pins only
+  # (abstract LVS). Use it for library cells that are verified on their own,
+  # so the run checks the wiring between them.
+  if $blackbox_cells
+    $blackbox_cells.split(",").map(&:strip).reject(&:empty?).each { |name| blank_circuit(name) }
+  end
+  # Calibre reduces split gates (LVS REDUCE SPLIT GATES YES). Some cells draw a
+  # series stack as two parallel stacks with separate internal nodes; joining
+  # those nodes lets the stacks combine into the single stack of the CDL. Pins
+  # come first so a supply net that touches only the stack (VDD in AOI211X2)
+  # is not taken for an internal node.
+  netlist.make_top_level_pins
+  %w(
+    nm1p2_svt_lp
+    pm1p2_svt_lp
+    nm1p2_hvt_lp
+    pm1p2_hvt_lp
+    nm1p2_lvt_lp
+    pm1p2_lvt_lp
+    nnat1p2_lp
+    nm2p5_lp
+    pm2p5_lp
+    nnat2p5_lp
+    nmod3p3_lp
+    pmod3p3_lp
+    nnatod3p3_lp
+    nm3p3_lp
+    pm3p3_lp
+    nnat3p3_lp
+  ).each { |name| split_gates(name) }
   netlist.simplify
   schematic.simplify
   align

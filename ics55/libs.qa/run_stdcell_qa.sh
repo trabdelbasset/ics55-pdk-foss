@@ -11,8 +11,26 @@ for spec in \
   "$PDK_ROOT/ics55/libs.ref/ics55_stdcell_lvt/gds/ICsprout55_9TLVT_basic.gds:INVX1_9TLVT:nm1p2_lvt_lp"
 do
   IFS=: read -r gds cell exp_dev <<< "$spec"
-  klayout -b -r "$PDK_ROOT/ics55/libs.tech/klayout/tech/drc/ics55.drc" -rd input="$gds" -rd top_cell="$cell" -rd report="$WORK/${cell}.lyrdb" >/dev/null
-  klayout -b -r "$PDK_ROOT/ics55/libs.tech/klayout/tech/drc/ics55_ant.drc" -rd input="$gds" -rd top_cell="$cell" -rd report="$WORK/${cell}_ant.lyrdb" >/dev/null
+  # DRC and antenna run on the cell with a tap cell abutting it, as placed in a
+  # row: alone, a cell has no well taps, and LU_S_2 and NW1_R_1 flag that.
+  python3 - "$gds" "$cell" "$WORK/${cell}_tapped.gds" << "PY"
+import sys
+import klayout.db as db
+gds, name, out = sys.argv[1:]
+ly = db.Layout()
+ly.read(gds)
+cell, tap = ly.cell(name), ly.cell("TAPX1_" + name.rsplit("_", 1)[1])
+width = cell.bbox_per_layer(ly.layer(351, 12)).width()  # cell boundary
+top = ly.create_cell("TAPPED")
+top.insert(db.CellInstArray(cell.cell_index(), db.Trans()))
+top.insert(db.CellInstArray(tap.cell_index(), db.Trans(width, 0)))
+top.flatten(True)
+opts = db.SaveLayoutOptions()
+opts.select_cell(top.cell_index())
+ly.write(out, opts)
+PY
+  klayout -b -r "$PDK_ROOT/ics55/libs.tech/klayout/tech/drc/ics55.drc" -rd input="$WORK/${cell}_tapped.gds" -rd top_cell=TAPPED -rd report="$WORK/${cell}.lyrdb" >/dev/null
+  klayout -b -r "$PDK_ROOT/ics55/libs.tech/klayout/tech/drc/ics55_ant.drc" -rd input="$WORK/${cell}_tapped.gds" -rd top_cell=TAPPED -rd report="$WORK/${cell}_ant.lyrdb" >/dev/null
   klayout -b -r "$PDK_ROOT/ics55/libs.tech/klayout/tech/lvs/ics55.lvs" -rd input="$gds" -rd top_cell="$cell" -rd output_netlist="$WORK/${cell}_kl.spice" -rd report="$WORK/${cell}.lvsdb" >/dev/null
   python3 -c "
 import xml.etree.ElementTree as ET

@@ -4,7 +4,9 @@ $stdout.sync = true
 
 ly = RBA::Layout.new
 ly.read($input)
-top = ly.top_cell
+top_name = $topcell || $top_cell
+top = top_name ? ly.cell(top_name) : ly.top_cell
+raise "Top cell '#{top_name}' not found in #{$input}" unless top
 dbu = ly.dbu
 m2d = RBA::CplxTrans.new(dbu).inverted
 chip = top.dbbox
@@ -39,6 +41,13 @@ l_indall    = ly.layer(302, 12)
 l_grblk     = ly.layer(353, 12)
 l_sringblk  = ly.layer(354, 13)
 l_nodrc     = ly.layer(357, 12)
+l_chipblk   = ly.layer(351, 12)
+l_fuseall   = ly.layer(292, 12)
+l_logo      = ly.layer(355, 12)
+l_dmyblk    = ly.layer(359, 12)
+l_nw1res    = ly.layer(9, 4)
+l_ct        = ly.layer(72, 1)
+l_bmim      = ly.layer(140, 1)
 
 class FillReceiver < RBA::TileOutputReceiver
   def initialize(fill_cell, pat_idx, fc_box, rstep, cstep, origin)
@@ -85,52 +94,78 @@ def run_tiled_fill(ly, top, chip, dbu, m2d, threads, name, dm_layer, tile_w, pit
   end
 end
 
+# Dummy sizes, spacings and keep-outs follow the AADUM, PODUM, MnDUM and
+# T4MnDUM rules of the foundry Calibre deck (rule names in the comments).
 common_blk = {
   "indall" => l_indall,
   "grblk" => l_grblk,
   "sringblk" => l_sringblk,
-  "nodrc" => l_nodrc
+  "nodrc" => l_nodrc,
+  "chipblk" => l_chipblk,
+  "fuseall" => l_fuseall,
+  "logo" => l_logo,
+  "dmyblk" => l_dmyblk,
 }
 
-edge_m = (3.0 / dbu).round
+um = lambda { |v| (v / dbu).round }
+# Keep-out band of width d on both sides of a layer's edges.
+band = lambda { |name, d| "(#{name}.sized(#{um.call(d)}) - #{name}.sized(-#{um.call(d)}))" }
+edge_m = um.call(3.0)
 
+# AADUM 1x1 um at 1.6 um pitch (AADUM_W_1, AADUM_S_2).
 run_tiled_fill(
   ly, top, chip, dbu, m2d, threads,
-  "ACT_DM", l_act_dm, 1.4, 2.2, 0.0, [0.5, 0.5],
-  common_blk.merge("act" => l_act, "act_dm" => l_act_dm, "act_blk" => l_act_blk, "poly" => l_poly, "nw" => l_nw),
+  "ACT_DM", l_act_dm, 1.0, 1.6, 0.0, [0.5, 0.5],
+  common_blk.merge("act" => l_act, "act_blk" => l_act_blk, "poly" => l_poly, "nw" => l_nw,
+                   "nw1res" => l_nw1res, "ct" => l_ct),
   "var m = _frame - _frame.sized(-#{edge_m});
-   var nw_edge = nw.sized(#{(0.8 / dbu).round}) - nw.sized(-#{(0.8 / dbu).round});
-   var r = (_tile & _frame) - m - act.sized(#{(0.8 / dbu).round}) - act_dm.sized(#{(0.8 / dbu).round}) - act_blk.sized(#{(1.0 / dbu).round}) - poly.sized(#{(0.8 / dbu).round}) - nw_edge - sringblk - grblk - indall - nodrc;
+   var r = (_tile & _frame) - m
+     - act.sized(#{um.call(1.6)}) - poly.sized(#{um.call(1.6)})
+     - #{band.call('nw', 0.3)} - nw1res.sized(#{um.call(0.6)}) - fuseall.sized(#{um.call(2.0)})
+     - logo.sized(#{um.call(0.1)}) - indall.sized(#{um.call(2.0)}) - #{band.call('chipblk', 0.6)}
+     - act_blk.sized(#{um.call(2.0)}) - dmyblk.sized(#{um.call(2.0)}) - ct.sized(#{um.call(1.0)})
+     - sringblk - grblk - nodrc;
    _output(out, r)"
-)
+)  # AADUM_S_4 .. S_13, AADUM_R_1
 
+# PODUM 0.92x0.92 um at 1.6 um pitch (PODUM_W_1, PODUM_S_2).
 run_tiled_fill(
   ly, top, chip, dbu, m2d, threads,
-  "POLY_DM", l_poly_dm, 1.15, 1.95, 0.0, [0.4, 0.4],
-  common_blk.merge("poly" => l_poly, "poly_dm" => l_poly_dm, "poly_blk" => l_poly_blk, "act" => l_act),
+  "POLY_DM", l_poly_dm, 0.92, 1.6, 0.0, [0.4, 0.4],
+  common_blk.merge("poly" => l_poly, "poly_blk" => l_poly_blk, "act" => l_act, "nw" => l_nw,
+                   "nw1res" => l_nw1res, "ct" => l_ct),
   "var m = _frame - _frame.sized(-#{edge_m});
-   var r = (_tile & _frame) - m - poly.sized(#{(0.6 / dbu).round}) - poly_dm.sized(#{(0.6 / dbu).round}) - poly_blk.sized(#{(1.0 / dbu).round}) - act.sized(#{(0.6 / dbu).round}) - sringblk - grblk - indall - nodrc;
+   var r = (_tile & _frame) - m
+     - act.sized(#{um.call(0.8)}) - poly.sized(#{um.call(0.8)})
+     - #{band.call('nw', 0.3)} - nw1res.sized(#{um.call(0.6)}) - logo.sized(#{um.call(0.1)})
+     - indall.sized(#{um.call(2.0)}) - #{band.call('chipblk', 0.6)}
+     - poly_blk.sized(#{um.call(2.0)}) - dmyblk.sized(#{um.call(2.0)}) - ct.sized(#{um.call(1.0)})
+     - fuseall - sringblk - grblk - nodrc;
    _output(out, r)"
-)
+)  # PODUM_S_4 .. S_12, PODUM_R_1
 
+# MnDUM 1x1 um at 1.3 um pitch, 3 um from Mn (MnDUM_W_1, S_3, S_4);
+# T4M2DUM 1x1 um at 1.4 um pitch, 0.6 um from T4M2 (T4MnDUM_W_1, S_3, S_4).
 [
-  ["M1_DM", l_m1, l_m1_dm, l_m1_blk, 1.5, 2.5, 0.4, 0.8, [0.3, 0.3]],
-  ["M2_DM", l_m2, l_m2_dm, l_m2_blk, 1.5, 2.5, 0.4, 0.8, [0.9, 0.9]],
-  ["M3_DM", l_m3, l_m3_dm, l_m3_blk, 1.5, 2.5, 0.4, 0.8, [1.5, 1.5]],
-  ["M4_DM", l_m4, l_m4_dm, l_m4_blk, 1.5, 2.5, 0.4, 0.8, [0.6, 1.2]],
-  ["M5_DM", l_m5, l_m5_dm, l_m5_blk, 1.5, 2.5, 0.4, 0.8, [1.2, 0.6]],
-  ["T4M2_DM", l_t4m2, l_t4m2_dm, l_t4m2_blk, 3.0, 4.8, 0.8, 1.5, [1.0, 1.0]]
-].each do |name, drw, dm, blk, tw, pitch, stag, sp, orig|
-  sp_dbu = (sp / dbu).round
-  blk_dbu = (1.0 / dbu).round
+  ["M1_DM", l_m1, l_m1_dm, l_m1_blk, 1.3, 3.0, [0.3, 0.3]],
+  ["M2_DM", l_m2, l_m2_dm, l_m2_blk, 1.3, 3.0, [0.9, 0.9]],
+  ["M3_DM", l_m3, l_m3_dm, l_m3_blk, 1.3, 3.0, [0.3, 0.9]],
+  ["M4_DM", l_m4, l_m4_dm, l_m4_blk, 1.3, 3.0, [0.9, 0.3]],
+  ["M5_DM", l_m5, l_m5_dm, l_m5_blk, 1.3, 3.0, [0.6, 0.6]],
+  ["T4M2_DM", l_t4m2, l_t4m2_dm, l_t4m2_blk, 1.4, 0.6, [1.0, 1.0]]
+].each do |name, drw, dm, blk, pitch, sp, orig|
   run_tiled_fill(
     ly, top, chip, dbu, m2d, threads,
-    name, dm, tw, pitch, stag, orig,
-    common_blk.merge("drw" => drw, "dm" => dm, "blk" => blk),
+    name, dm, 1.0, pitch, 0.0, orig,
+    common_blk.merge("drw" => drw, "blk" => blk, "bmim" => l_bmim),
     "var m = _frame - _frame.sized(-#{edge_m});
-     var r = (_tile & _frame) - m - drw.sized(#{sp_dbu}) - dm.sized(#{sp_dbu}) - blk.sized(#{blk_dbu}) - sringblk - grblk - indall - nodrc;
+     var r = (_tile & _frame) - m - drw.sized(#{um.call(sp)})
+       - fuseall.sized(#{um.call(3.0)}) - bmim.sized(#{um.call(2.0)}) - logo.sized(#{um.call(0.1)})
+       - indall.sized(#{um.call(3.0)}) - #{band.call('chipblk', 2.5)}
+       - blk.sized(#{um.call(2.0)}) - dmyblk.sized(#{um.call(2.0)})
+       - sringblk - grblk - nodrc;
      _output(out, r)"
-  )
+  )  # MnDUM_S_8 .. S_15
 end
 
 opts = RBA::SaveLayoutOptions.new
