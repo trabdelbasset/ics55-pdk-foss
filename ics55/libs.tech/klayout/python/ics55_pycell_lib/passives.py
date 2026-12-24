@@ -133,7 +133,8 @@ class DiffRes(pya.PCellDeclarationHelper):
         l_imp = ly.layer(53, 1) if self.ptype else ly.layer(52, 1)
 
         cell.shapes(l_act).insert(pya.Box(u(-head), u(0), u(l + head), u(w)))
-        cell.shapes(l_actres).insert(pya.Box(u(0), u(-0.22), u(l), u(w + 0.22)))
+        res_ov = 0.20  # AAres_EX_1: the marker ends 0.2 outside SAB
+        cell.shapes(l_actres).insert(pya.Box(u(-res_ov), u(-0.22), u(l + res_ov), u(w + 0.22)))
         cell.shapes(l_sab).insert(pya.Box(u(0), u(-0.22), u(l), u(w + 0.22)))
         cell.shapes(l_imp).insert(pya.Box(u(-head - 0.18), u(-0.20), u(l + head + 0.18), u(w + 0.20)))
         if self.ptype:
